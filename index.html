@@ -1,0 +1,659 @@
+﻿<!doctype html>
+<!-- © ٢٠٢٦ أحمد حازم عبد الله — جميع الحقوق محفوظة. لا يجوز نسخ أو استخدام أو إعادة نشر أي جزء من هذه المنصة أو ألعابها أو محتواها دون إذن مسبق من صاحبها. -->
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="author" content="أحمد حازم عبد الله">
+<meta name="copyright" content="© ٢٠٢٦ أحمد حازم عبد الله — جميع الحقوق محفوظة">
+<title>منصة التعلم باللعب</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+Bhaijaan+2:wght@500;700;800&family=Lalezar&display=swap" media="print" onload="this.media='all'">
+<style>
+:root{
+  /* Layout: one centred column of glass cards on the night background shared by all four games. */
+  --night:#0a1030; --night2:#141c4a; --glass:rgba(16,24,66,.82); --glass2:rgba(255,255,255,.07); --line:rgba(255,255,255,.16);
+  --ink:#f7f4ff; --muted:#b9c0ea; --gold:#ffc83a; --good:#3fe0a2; --bad:#ff8f9b;
+  --display:'Lalezar','Baloo Bhaijaan 2',Tahoma,sans-serif; --body:'Baloo Bhaijaan 2',Tahoma,'Segoe UI',sans-serif;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html,body{margin:0;min-height:100%;background:radial-gradient(ellipse at 20% 0%,#24307a 0%,var(--night) 55%) fixed,var(--night);color:var(--ink);font-family:var(--body)}
+body{padding-block:calc(16px + env(safe-area-inset-top,0px)) 40px;padding-inline:16px}
+h1,h2,h3{font-family:var(--display);font-weight:400;margin:0;line-height:1.15;text-wrap:balance}
+p{margin:0;line-height:1.7}
+button,input{font-family:var(--body);color:inherit}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.wrap{width:min(1000px,100%);margin-inline:auto;display:flex;flex-direction:column;gap:18px}
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:12px}
+.brand b{font-family:var(--display);font-weight:400;font-size:clamp(26px,5vw,36px);background:linear-gradient(180deg,#fff,#ffd96b 60%,#ff9a1f);-webkit-background-clip:text;background-clip:text;color:transparent}
+.schoolbox{--b:64px;display:grid;place-items:center;width:var(--b);height:var(--b);border-radius:50%;overflow:hidden;background:#fff;flex:none;box-shadow:0 0 0 3px rgba(255,200,58,.6)}
+.school{width:78%;height:78%;object-fit:contain}
+.byline{text-align:center;font-size:15px;color:var(--muted);line-height:1.7;padding:8px 14px;border-radius:16px;background:rgba(255,255,255,.05);border:1px solid var(--line)}
+.byline b{color:var(--ink)}
+.heroLogo{--b:130px;box-shadow:0 0 0 4px rgba(255,200,58,.7),0 10px 30px rgba(0,0,0,.35)}
+.sch{display:block;font-size:14px;color:var(--muted);font-weight:700}
+/* the public platform (window.HUROOF_PUBLIC): nothing of the school, and the Arabic reading columns it does not have */
+.pub .schoolbox,.pub .sch,.pub .sup,.pub .credits{display:none!important}
+.pub #tProgress th:nth-child(n+4):nth-child(-n+8),.pub #tProgress td:nth-child(n+4):nth-child(-n+8){display:none}
+.credits{text-align:center;color:var(--muted);font-size:14px;line-height:1.8;padding-top:6px}
+.credits b{color:var(--ink)}
+.copyright{text-align:center;color:var(--muted);font-size:12px;line-height:1.7;padding:10px 14px 18px;border-top:1px solid var(--line);margin-top:4px}
+.copyright b{color:var(--ink)}
+.sect{display:flex;align-items:center;gap:10px;font-family:var(--display);font-size:clamp(24px,4vw,30px);color:var(--gold);margin-top:6px}
+.sect::after{content:"";flex:1;height:2px;background:var(--line)}
+.logo{width:48px;height:48px;border-radius:14px;display:grid;place-items:center;font-family:var(--display);font-size:30px;background:radial-gradient(circle at 35% 30%,#ffe08a,#ff9a1f 70%);color:#fff;padding-top:6px}
+.who{display:flex;align-items:center;gap:8px;flex-wrap:wrap;color:var(--muted);font-size:15px}
+.panel{background:var(--glass);border:1px solid var(--line);border-radius:26px;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);box-shadow:0 24px 60px rgba(0,0,0,.35);padding:22px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;font-size:18px;font-weight:700;color:var(--ink);background:var(--glass2);border:1px solid var(--line);border-radius:16px;padding:10px 16px;cursor:pointer;text-decoration:none}
+.btn:hover{background:rgba(255,255,255,.14)}
+.btn.primary{background:linear-gradient(180deg,#ffd75e,#ff9f1c);color:#2a1600;border-color:transparent;box-shadow:0 6px 0 #b8620a}
+.btn.sm{font-size:15px;padding:7px 12px;border-radius:12px}
+.btn.danger{color:var(--bad)}
+.btn[disabled]{opacity:.5;cursor:wait}
+.field{display:flex;flex-direction:column;gap:6px}
+.field label{font-weight:700;font-size:16px}
+.field input{font-size:18px;padding:12px 14px;border-radius:14px;border:1px solid var(--line);background:rgba(0,0,0,.25)}
+.field small{color:var(--muted);font-size:14px}
+.form{display:flex;flex-direction:column;gap:14px}
+.tabs{display:flex;gap:6px;background:rgba(0,0,0,.2);padding:5px;border-radius:16px}
+.tabs button{flex:1;font-size:17px;font-weight:800;padding:9px;border-radius:12px;border:0;background:none;cursor:pointer}
+.tabs button[aria-selected="true"]{background:var(--gold);color:#2a1600}
+.roles{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.role{display:flex;flex-direction:column;align-items:center;gap:4px;padding:14px;border-radius:18px;border:2px solid var(--line);background:rgba(255,255,255,.04);cursor:pointer;font-size:17px;font-weight:800}
+.role span{font-size:34px}
+.role[aria-pressed="true"]{border-color:var(--gold);background:rgba(255,200,58,.14)}
+.msg{font-size:16px;padding:10px 14px;border-radius:12px}
+.msg.err{background:rgba(255,100,120,.15);color:#ffc4cc}
+.msg.ok{background:rgba(63,224,162,.13);color:#b9ffe2}
+.note{color:var(--muted);font-size:14px;line-height:1.6}
+.auth{width:min(480px,100%);margin-inline:auto}
+.hero{text-align:center;display:flex;flex-direction:column;gap:8px;align-items:center;padding-block:10px}
+.hero h1{font-size:clamp(40px,8vw,64px);background:linear-gradient(180deg,#fff,#ffd96b 55%,#ff9a1f);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p{color:var(--muted);font-size:17px;max-width:46ch}
+.sec-h{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:14px}
+.sec-h h2{font-size:clamp(24px,4vw,32px);color:var(--gold)}
+.kids{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:12px}
+.kid{display:flex;flex-direction:column;align-items:center;gap:6px;padding:16px 10px;border-radius:22px;border:2px solid var(--line);background:linear-gradient(160deg,rgba(255,255,255,.1),rgba(255,255,255,.03));cursor:pointer;min-width:0;transition:transform .15s}
+.kid:hover,.kid:focus-visible{transform:translateY(-4px);border-color:var(--gold)}
+.kid .av{width:70px;height:70px;border-radius:50%;display:grid;place-items:center;font-size:40px;background:var(--c,#ff9a1f)}
+.kid b{font-size:22px}
+.kid small{color:var(--muted);font-size:13px}
+.inline{display:flex;gap:10px;flex-wrap:wrap;align-items:flex-end}
+.inline .field{flex:1;min-width:200px}
+.tbl-wrap{overflow-x:auto}
+table{border-collapse:collapse;width:100%;min-width:720px;font-size:15px}
+th,td{padding:10px;text-align:right;border-bottom:1px solid var(--line);vertical-align:middle}
+th{color:var(--gold);font-weight:800;font-size:14px}
+td b{font-size:17px}
+.code{font-family:Consolas,'Courier New',monospace;font-size:16px;letter-spacing:1px;background:rgba(255,255,255,.08);padding:3px 8px;border-radius:8px;direction:ltr;display:inline-block}
+.bar{height:8px;border-radius:6px;background:rgba(255,255,255,.12);overflow:hidden;min-width:70px}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--good),var(--gold))}
+.sects{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.sectbtn{display:flex;flex-direction:column;align-items:center;gap:2px;padding:16px 12px;border-radius:26px;border:3px solid rgba(255,255,255,.18);background:linear-gradient(160deg,var(--a),var(--b));color:#fff;cursor:pointer;box-shadow:inset 0 -40px 60px rgba(0,0,0,.25);opacity:.55;transition:transform .15s,opacity .15s}
+.sectbtn span{font-size:clamp(40px,8vw,56px);line-height:1.1}.sectbtn b{font-family:var(--display);font-weight:400;font-size:clamp(24px,5vw,38px);text-shadow:0 2px 0 rgba(0,0,0,.3)}.sectbtn small{font-size:14px;color:#f0f0ff}
+.sectbtn[aria-pressed="true"]{opacity:1;border-color:#ffd75e;transform:translateY(-3px);box-shadow:0 0 0 4px rgba(255,215,94,.35),inset 0 -40px 60px rgba(0,0,0,.25)}
+/* levels inside a section: one row of level buttons, then only that level's games */
+.sectbox{display:flex;flex-direction:column;gap:14px}
+.lvls{display:flex;gap:10px;flex-wrap:wrap}
+.lvbtn{flex:1;min-width:150px;display:flex;flex-direction:column;align-items:center;gap:2px;padding:10px 12px;border-radius:18px;border:3px solid rgba(255,255,255,.16);background:rgba(255,255,255,.06);color:var(--ink);cursor:pointer;transition:transform .15s}
+.lvbtn b{font-family:var(--display);font-weight:400;font-size:clamp(20px,3.6vw,26px)}.lvbtn small{font-size:14px;color:var(--muted)}
+.lvbtn[aria-pressed="true"]{background:var(--c);border-color:#ffd75e;transform:translateY(-2px)}.lvbtn[aria-pressed="true"] small{color:#fff}
+.games{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px}
+.game{position:relative;display:flex;flex-direction:column;gap:6px;align-items:flex-start;text-align:right;padding:18px;border-radius:24px;border:2px solid rgba(255,255,255,.16);background:linear-gradient(160deg,var(--a),var(--b));cursor:pointer;min-width:0;box-shadow:inset 0 -50px 60px rgba(0,0,0,.25);transition:transform .15s}
+.game:hover,.game:focus-visible{transform:translateY(-4px)}
+.game .ic{font-size:44px;line-height:1}
+.game h3{font-size:26px;color:#fff;text-shadow:0 2px 0 rgba(0,0,0,.3)}
+.game p{font-size:14px;color:#f0f0ff;line-height:1.5}
+.game .pr{font-size:14px;font-weight:800;background:rgba(0,0,0,.25);padding:3px 10px;border-radius:999px}
+.player{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:10px 14px}
+.player .av{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;font-size:24px;background:var(--c,#ff9a1f)}
+.player b{font-size:21px}
+/* a small tab row under the header: games / students / progress, so the student list never fills the games page */
+/* the top navigation bar (like the school's own system): icon + word, the open one in gold */
+.ttabs{display:flex;gap:4px;justify-content:center;flex-wrap:wrap;padding:6px;border-radius:18px;background:linear-gradient(180deg,#141c4a,#0d1438);border:1px solid var(--line);box-shadow:0 8px 24px rgba(0,0,0,.25)}
+.ttabs button{display:flex;align-items:center;gap:6px;font-family:var(--body);font-weight:800;font-size:15px;padding:8px 14px;border-radius:12px;border:0;background:none;color:var(--ink);cursor:pointer}
+.ttabs button:hover{background:rgba(255,255,255,.07)}
+.ttabs button[aria-selected="true"]{background:var(--gold);color:#2a1600}
+/* students one under another: the photo on the right, the name beside it, the buttons on the left */
+.slist{display:flex;flex-direction:column;gap:8px}
+.scard{display:flex;align-items:center;gap:12px;padding:10px 14px;border-radius:18px;border:2px solid var(--line);background:rgba(255,255,255,.05);min-width:0}
+.scard.on{border-color:var(--gold);background:rgba(255,200,58,.12)}
+.ph{flex:none;width:56px;height:56px;border-radius:50%;display:grid;place-items:center;font-size:30px;background:var(--c,#ff9a1f);object-fit:cover;border:3px solid rgba(255,255,255,.25)}
+.scard .nm{flex:1;min-width:0}.scard .nm b{display:block;font-size:20px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.scard .nm small{color:var(--muted);font-size:13px}
+.scard .acts{display:flex;gap:6px;flex:none;flex-wrap:wrap;justify-content:flex-end}.scard .acts .btn{padding:7px 12px}
+.player img.ph,.player .ph{width:44px;height:44px;font-size:24px}
+@media (max-width:600px){ .scard{flex-wrap:wrap} .scard .acts{width:100%;justify-content:flex-start} .ttabs button{font-size:14px;padding:7px 10px} }
+.evgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px}
+.evc{display:flex;flex-direction:column;gap:6px;padding:8px;border-radius:16px;border:2px solid var(--line);background:rgba(255,255,255,.05);cursor:pointer;text-align:right;color:var(--ink);font-family:var(--body)}
+.evc img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:10px;background:#000}.evc b{font-size:15px}.evc small{color:var(--muted);font-size:12px;line-height:1.5}
+.evc:hover{border-color:var(--gold)}
+#evStudent{font-family:var(--body);font-size:16px;padding:6px 10px;border-radius:12px;border:2px solid var(--line);background:var(--night2);color:var(--ink)}
+#evView{z-index:86}#evView .panel{width:min(900px,100%);max-height:calc(100vh - 32px);overflow:auto;gap:10px}#evView img{width:100%;border-radius:12px}
+.addbox{margin-top:12px}.addbox summary{cursor:pointer;font-weight:800;color:var(--gold)}
+.sync{font-size:14px;color:var(--muted)}
+.sync.on{color:var(--good)}
+#gameWrap{position:fixed;inset:0;z-index:50;background:var(--night)}
+#gameWrap iframe{width:100%;height:100%;border:0;display:block}
+#gameClose{position:fixed;z-index:51;bottom:calc(12px + env(safe-area-inset-bottom,0px));left:12px;font-size:14px;opacity:.85}
+.update{position:fixed;z-index:60;top:calc(10px + env(safe-area-inset-top,0px));left:50%;transform:translateX(-50%);display:flex;gap:10px;align-items:center;padding:10px 16px;border-radius:18px;background:#1d7a50;color:#fff;font-weight:800;box-shadow:0 10px 30px rgba(0,0,0,.4);max-width:calc(100% - 32px)}
+/* Way out of a stuck game: a faint tab on the left edge (answers sit bottom-centre, so it is kept away from them) that the teacher holds for a second; a child's quick tap does nothing. */
+#gameHold{position:fixed;z-index:55;top:50%;left:0;width:30px;height:64px;margin-top:-32px;padding:0;border-radius:0 14px 14px 0;border:1px solid rgba(255,255,255,.35);border-left:0;background:rgba(10,16,48,.45);font-size:15px;line-height:1;opacity:.4;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+#gameHold.on{opacity:1;background:var(--gold);transition:background 1s linear}
+#gameStuck{z-index:80}
+/* Evidence camera (شاهد): a tab on the left edge above the stuck tab; it photographs the game with the student's name and the objective on top */
+#gameSnap{position:fixed;z-index:55;top:50%;left:0;width:34px;height:56px;margin-top:-108px;padding:0;border-radius:0 14px 14px 0;border:1px solid rgba(255,255,255,.45);border-left:0;background:rgba(10,16,48,.6);font-size:18px;line-height:1;opacity:.75}
+#gameSnap.busy{animation:sp 1s linear infinite;opacity:1}
+#evBox{z-index:85}#evBox .panel{width:min(760px,100%);max-height:calc(100vh - 32px);overflow:auto;gap:10px}
+#evImg{display:block;width:100%;max-height:52vh;object-fit:contain;border-radius:12px;background:#000}
+#evGoal{width:100%;min-height:58px;font-size:16px;line-height:1.5;padding:8px 10px;border-radius:12px;border:2px solid var(--line);background:rgba(255,255,255,.06);resize:vertical}
+#evBox .row{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+.evflash{position:fixed;inset:0;z-index:90;background:#fff;pointer-events:none;animation:evf .45s ease-out forwards}@keyframes evf{to{opacity:0}}
+#gameStuck .row{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+.slow{text-align:center}
+.confirm{position:fixed;inset:0;z-index:70;background:rgba(5,8,25,.7);display:grid;place-items:center;padding:16px}
+.confirm .panel{width:min(440px,100%);display:flex;flex-direction:column;gap:14px;text-align:center}
+.spin{width:44px;height:44px;border-radius:50%;border:5px solid rgba(255,255,255,.15);border-top-color:var(--gold);animation:sp 1s linear infinite;margin:30px auto}
+@keyframes sp{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <div class="brand"><div class="logo" hidden>أ</div><div><b>التعلم باللعب</b></div></div>
+    <div class="who" id="who" hidden><span id="whoName"></span><button class="btn sm" id="btnHome" hidden>🏠 الرئيسية</button><button class="btn sm" id="btnAdmin" hidden>🛡️ الإدارة</button><button class="btn sm" id="btnLogout">خروج</button></div>
+  </header>
+  <p class="byline">إعداد المعلم: <b>أحمد حازم عبد الله</b></p>
+  <nav class="ttabs" id="ttabs" role="tablist" hidden><button role="tab" data-tab="games">🎮 الألعاب</button><button role="tab" data-tab="students" id="tabStudents">👥 الطلاب</button><button role="tab" data-tab="evidence">📁 سجل الشواهد</button><button role="tab" data-tab="parents" id="tabParents">👨‍👩‍👧 أولياء الأمور</button><button role="tab" data-tab="progress" id="tabProgress">📊 تقدّم الطلاب</button></nav>
+
+  <div id="vLoading"><div class="spin" role="status" aria-label="جارٍ التحميل"></div><div class="panel slow" id="slowBox" hidden><p>التحميل تأخر، وقد يكون الإنترنت ضعيفًا الآن.</p><p style="margin-top:12px"><button class="btn primary" onclick="location.reload()">🔄 حاول مرة أخرى</button></p></div></div>
+
+  <!-- sign in / sign up -->
+  <section id="vAuth" hidden>
+    <div class="hero"><h1>التعلم باللعب</h1><p id="heroText">ألعاب للغة العربية والرياضيات: الحروف والحركات والقراءة والفهم القرائي، والأرقام والمفاهيم الرياضية. يُحفظ تقدّم كل طالب في السحابة ويظهر على أي جهاز.</p></div>
+    <div class="auth panel form">
+      <div class="tabs" role="tablist"><button role="tab" id="tabIn" aria-selected="true">تسجيل الدخول</button><button role="tab" id="tabUp" aria-selected="false">حساب جديد</button></div>
+      <form id="fAuth" class="form" novalidate>
+        <div class="field" id="fName" hidden><label for="inName">الاسم</label><input id="inName" autocomplete="name" maxlength="40" placeholder="مثال: أم سارة"></div>
+        <div id="fRole" hidden><div class="roles"><button type="button" class="role" data-role="parent" aria-pressed="true"><span>👨‍👩‍👧</span>ولي أمر</button><button type="button" class="role" data-role="teacher" aria-pressed="false"><span>🧑‍🏫</span>معلم</button></div></div>
+        <div class="field" id="fCode" hidden><label for="inCode">رمز المعلم</label><input id="inCode" dir="ltr" autocomplete="off" placeholder="MOALEM-XXXXXX"><small>يحصل عليه المعلم من إدارة المدرسة.</small></div>
+        <div class="field"><label for="inEmail">البريد الإلكتروني</label><input id="inEmail" type="email" dir="ltr" autocomplete="email" required></div>
+        <div class="field"><label for="inPass">كلمة المرور</label><input id="inPass" type="password" dir="ltr" autocomplete="current-password" required minlength="6"><small id="passHint" hidden>٦ أحرف على الأقل.</small></div>
+        <div class="msg err" id="authErr" hidden></div>
+        <div class="msg ok" id="authOk" hidden></div>
+        <button class="btn primary" id="btnAuth" type="submit">دخول</button>
+        <button class="btn sm" type="button" id="btnForgot">نسيت كلمة المرور؟</button>
+      </form>
+      <hr style="border:0;border-top:1px solid var(--line);width:100%">
+      <button class="btn" id="btnGuest">🎮 العب بدون حساب (يُحفظ على هذا الجهاز فقط)</button>
+      <p class="note">نحفظ الاسم الأول للطالب وتقدّمه في الألعاب فقط. كلمات المرور تحفظها Google مشفّرة ولا نراها.</p>
+    </div>
+  </section>
+
+  <!-- parent home -->
+  <section id="vParent" hidden>
+    <div class="panel">
+      <div class="sec-h"><h2>أطفالي</h2></div>
+      <div class="kids" id="parentKids"></div>
+      <p class="note" id="parentEmpty" hidden>لم تربط أي طفل بعد. اكتب رمز الدعوة الذي أرسله لك المعلم.</p>
+    </div>
+    <div class="panel">
+      <div class="sec-h"><h2>ربط طفل جديد</h2></div>
+      <form class="inline" id="fLink"><div class="field"><label for="inLink">رمز الدعوة من المعلم</label><input id="inLink" dir="ltr" autocomplete="off" placeholder="K7QX-29MD-4P"></div><button class="btn primary" id="btnLink">ربط</button></form>
+      <div class="msg" id="linkMsg" hidden style="margin-top:10px"></div>
+    </div>
+  </section>
+
+  <!-- teacher home -->
+  <section id="vTeacher" hidden>
+    <div class="panel" id="tStudents">
+      <div class="sec-h"><h2>طلابي</h2><button class="btn sm" id="btnRefresh">↻ تحديث</button></div>
+      <div class="msg" id="pickMsg" hidden style="margin-bottom:10px"></div>
+      <div class="slist" id="sList"></div>
+      <details class="addbox"><summary>➕ إضافة طالب جديد</summary>
+        <form class="inline" id="fAdd" style="margin-top:10px"><div class="field"><label for="inStudent">اسم الطالب الأول</label><input id="inStudent" maxlength="30" placeholder="مثال: سارة"></div><button class="btn primary" id="btnAdd">إضافة</button></form>
+      </details>
+      <div class="msg" id="addMsg" hidden style="margin-top:10px"></div>
+    </div>
+    <div class="panel" id="tParents" hidden>
+      <div class="sec-h"><h2>👨‍👩‍👧 أولياء الأمور</h2></div>
+      <p class="note" style="margin-bottom:12px">لكل طالب رمز ربط. أرسله لولي الأمر، فينشئ حسابًا في المنصة ويكتب الرمز، فيرى تقدّم ابنه وشواهده من البيت.</p>
+      <div class="slist" id="pList"></div>
+      <div class="msg" id="parMsg" hidden style="margin-top:10px"></div>
+    </div>
+    <div class="panel" id="tProgress" hidden>
+      <div class="sec-h"><h2>📊 تقدّم الطلاب في الألعاب</h2><button class="btn sm" id="btnRefresh2">↻ تحديث</button></div>
+      <div class="tbl-wrap"><table>
+        <thead><tr><th>الطالب</th><th>رمز الدعوة لولي الأمر</th><th>مغامرات الحروف</th><th>أين يسكن الحرف</th><th>أبطال الحركات</th><th>فتحة يقرأ</th><th>القراءة بالحركات</th><th>مسرح الفهم</th><th>الألوان</th><th>الأشكال</th><th>طويل وقصير</th><th>كبير وصغير</th><th>الأرقام</th><th>مفاهيم: أوزان ومسافات واتجاهات وتصنيف وزمن</th><th>الأعداد ١–٢٠: كتابة وترتيب ومقارنة ومكونات وجمع وطرح</th><th>الأوسمة</th><th></th></tr></thead>
+        <tbody id="tBody"></tbody>
+      </table></div>
+      <p class="note" id="teacherEmpty" hidden>أضف طلابك ليظهروا هنا. لكل طالب رمز دعوة ترسله لولي أمره ليتابع تقدّمه من البيت.</p>
+    </div>
+    <details class="panel" id="adminClaim"><summary class="note" style="cursor:pointer">🛡️ تفعيل صلاحيات الإدارة</summary>
+      <form class="inline" id="fAdmin" style="margin-top:12px"><div class="field"><label for="inAdmin">رمز الإدارة</label><input id="inAdmin" dir="ltr" autocomplete="off" placeholder="MODIR-XXXXXX"></div><button class="btn primary" id="btnAdminOn">تفعيل</button></form>
+      <div class="msg" id="adminClaimMsg" hidden style="margin-top:10px"></div>
+    </details>
+  </section>
+
+  <!-- admin -->
+  <section id="vAdmin" hidden>
+    <div class="panel"><div class="sec-h"><h2>🛡️ لوحة الإدارة</h2><button class="btn sm" id="btnAdminRefresh">↻ تحديث</button></div>
+      <p class="note">من هنا تحذف معلمًا أو ولي أمر. الحساب المحذوف يُوقَف فورًا: لا يرى أي طالب، ولا يستطيع التسجيل كمعلم أو ربط طفل من جديد. طلاب المعلم المحذوف ينتقلون إليك تلقائيًا فلا يضيع تقدّمهم.</p>
+      <div class="msg" id="adminMsg" hidden style="margin-top:10px"></div></div>
+    <div class="panel"><div class="sec-h"><h2>المعلمون</h2></div><div class="tbl-wrap"><table><thead><tr><th>الاسم</th><th>البريد</th><th>عدد الطلاب</th><th></th></tr></thead><tbody id="aTeachers"></tbody></table></div></div>
+    <div class="panel"><div class="sec-h"><h2>أولياء الأمور</h2></div><div class="tbl-wrap"><table><thead><tr><th>الاسم</th><th>البريد</th><th>الأطفال المرتبطون</th><th></th></tr></thead><tbody id="aParents"></tbody></table></div></div>
+    <div class="panel"><div class="sec-h"><h2>الحسابات الموقوفة</h2></div><div class="tbl-wrap"><table><thead><tr><th>الاسم</th><th>البريد</th><th>النوع</th><th></th></tr></thead><tbody id="aBlocked"></tbody></table></div></div>
+  </section>
+
+  <!-- the evidence log: the photos saved from the games, per student -->
+  <section id="vEvidence" hidden>
+    <div class="panel">
+      <div class="sec-h"><h2>📁 سجل الشواهد</h2><select id="evStudent" aria-label="اختر الطالب"></select></div>
+      <div class="evgrid" id="evGrid"></div>
+    </div>
+  </section>
+  <input type="file" id="photoIn" accept="image/*" hidden>
+
+  <!-- the games hub for the chosen student -->
+  <section id="vHub" hidden>
+    <div class="panel player"><div class="av" id="pAv">🦁</div><div><b id="pName"></b><div class="sync" id="syncState"></div></div><span style="flex:1"></span><button class="btn sm" id="btnLite" title="للأجهزة القديمة: ألعاب المجسمات تعمل أخف من البداية على هذا الجهاز فقط"></button><button class="btn sm" id="btnSwitch">تغيير الطالب</button></div>
+    <div class="sects" role="tablist"><button class="sectbtn" role="tab" data-sect="ar" style="--a:#e3262f;--b:#7a1fd6"><span>📚</span><b>لغتي</b><small>الحروف، ثم الحركات والسكون والقراءة</small></button><button class="sectbtn" role="tab" data-sect="ma" style="--a:#1e88e5;--b:#0f9d8a"><span>🔢</span><b>الرياضيات</b><small>المفاهيم، ثم الأرقام، ثم الترتيب والمقارنة</small></button></div>
+    <div id="g-ar" class="sectbox">
+      <div class="lvls" role="tablist"><button class="lvbtn" data-lv="1" style="--c:#ff9a1f"><b>المستوى الأول</b><small>الحروف</small></button><button class="lvbtn" data-lv="2" style="--c:#c86adf"><b>المستوى الثاني</b><small>الحركات والسكون وغيرها</small></button></div>
+      <div class="games" data-lv="1">
+        <button class="game" data-game="huroof" style="--a:#3f98ea;--b:#2f6b2a"><span class="ic">🦁</span><h3>مغامرات الحروف</h3><p>من الألف إلى الياء في ٢٨ عالمًا.</p><span class="pr" data-pr="huroof"></span></button>
+        <button class="game" data-game="ayn" style="--a:#38d27a;--b:#1b3a8a"><span class="ic">🧩</span><h3>أين يسكن الحرف؟</h3><p>أول الكلمة ووسطها وآخرها.</p><span class="pr" data-pr="ayn"></span></button>
+      </div>
+      <div class="games" data-lv="2">
+        <button class="game" data-game="harakat" style="--a:#e3262f;--b:#2457d6"><span class="ic">🦸</span><h3>أبطال الحركات</h3><p>فتحة وضمة وكسرة.</p><span class="pr" data-pr="harakat"></span></button>
+        <button class="game" data-game="blend" style="--a:#ff8a3d;--b:#7a1fd6"><span class="ic">📖</span><h3>فتحة يقرأ</h3><p>ضم المقاطع وقراءة الكلمات.</p><span class="pr" data-pr="blend"></span></button>
+        <button class="game" data-game="noor" data-u="fatha" style="--a:#ff5a5f;--b:#a8121c"><span class="ic">🔴</span><h3>الفتحة</h3><p>حروف ثم كلمات ثم جمل بالفتحة، ويمثّلها البطل فتحة.</p><span class="pr" data-pr="u-fatha"></span></button>
+        <button class="game" data-game="noor" data-u="kasra" style="--a:#2fd06a;--b:#0f6a35"><span class="ic">🟢</span><h3>الكسرة</h3><p>الحروف بالكسرة، والفتحة والكسرة معًا، وكلمات وجمل بالكسرة.</p><span class="pr" data-pr="u-kasra"></span></button>
+        <button class="game" data-game="noor" data-u="damma" style="--a:#5b8cff;--b:#1b3fae"><span class="ic">🔵</span><h3>الضمة والمراجعة</h3><p>الحروف بالضمة، والحركات الثلاث معًا، وجمل المراجعة.</p><span class="pr" data-pr="u-damma"></span></button>
+        <button class="game" data-game="noor" data-u="madd" style="--a:#ffb300;--b:#c2185b"><span class="ic">🎵</span><h3>المدود</h3><p>المد بالألف والياء والواو: بَا ، بِي ، بُو.</p><span class="pr" data-pr="u-madd"></span></button>
+        <button class="game" data-game="noor" data-u="sukun" style="--a:#ff5a5a;--b:#1d7a50"><span class="ic">🚦</span><h3>السكون والشدة</h3><p>سيارة المقاطع وإشارة المرور، والحرف التوأم.</p><span class="pr" data-pr="u-sukun"></span></button>
+        <button class="game" data-game="noor" data-u="tanween" style="--a:#c86adf;--b:#2155d6"><span class="ic">👯</span><h3>التنوين</h3><p>البطل وتوأمه يضعان علامتين: بٌ ← بُنْ.</p><span class="pr" data-pr="u-tanween"></span></button>
+        <button class="game" data-game="fahm" style="--a:#ff9f1c;--b:#7a1fd6"><span class="ic">🎭</span><h3>مسرح الفهم</h3><p>الفهم القرائي: اقرأ الجملة واختر المشهد، صح أم خطأ، أكمل، رتّب، مَن وماذا؟</p><span class="pr" data-pr="fahm"></span></button>
+      </div>
+    </div>
+    <div id="g-ma" class="sectbox" hidden>
+      <div class="lvls" role="tablist"><button class="lvbtn" data-lv="0" style="--c:#14b8a6"><b>المستوى التمهيدي</b><small>المفاهيم</small></button><button class="lvbtn" data-lv="1" style="--c:#ff9a1f"><b>المستوى الأول</b><small>الأرقام من ١ إلى ٢٠</small></button><button class="lvbtn" data-lv="2" style="--c:#c86adf"><b>المستوى الثاني</b><small>الترتيب والمقارنة وغيرها</small></button></div>
+      <div class="games" data-lv="0">
+        <button class="game" data-game="math1" style="--a:#ff5a5a;--b:#1e88e5"><span class="ic">🎈</span><h3>عالم الألوان والأشكال</h3><p>المفاهيم ما قبل الأكاديمية: الألوان والأشكال الهندسية.</p><span class="pr" data-pr="math1"></span></button>
+        <button class="game" data-game="math2" style="--a:#ff8a3d;--b:#14b8a6"><span class="ic">🦒</span><h3>طويل وقصير</h3><p>الثعبان، القطار السحري، الزرافة والسلحفاة، والولد المطاطي.</p><span class="pr" data-pr="math2"></span></button>
+        <button class="game" data-game="math3" style="--a:#ff5a5a;--b:#14b8a6"><span class="ic">🐘</span><h3>كبير وصغير</h3><p>البالون، الفيل والفأر، ملابس بابا والطفل، والدمى المتداخلة.</p><span class="pr" data-pr="math3"></span></button>
+        <button class="game" data-game="math4" style="--a:#8e6bd8;--b:#0fa596"><span class="ic">⚖️</span><h3>ثقيل وخفيف</h3><p>الميزان السحري، والمنطاد والشاحنة، وبطل الأثقال.</p><span class="pr" data-pr="math4"></span></button>
+        <button class="game" data-game="math5" style="--a:#43a047;--b:#1e6fd9"><span class="ic">🔭</span><h3>قريب وبعيد</h3><p>ركلة إلى المرمى القريب أو البعيد، والمنظار، والقطة والبيت.</p><span class="pr" data-pr="math5"></span></button>
+        <button class="game" data-game="math6" style="--a:#1e88e5;--b:#8e24aa"><span class="ic">🧭</span><h3>الاتجاهات</h3><p>فوق وتحت، أمام وخلف، ويمين ويسار مع سائق المدينة.</p><span class="pr" data-pr="math6"></span></button>
+        <button class="game" data-game="math7" style="--a:#ff8a3d;--b:#455a64"><span class="ic">🏭</span><h3>مصنع الفرز</h3><p>التصنيف حسب اللون والشكل والحجم والنوع.</p><span class="pr" data-pr="math7"></span></button>
+        <button class="game" data-game="math8" style="--a:#3949ab;--b:#ff9f1c"><span class="ic">🕰️</span><h3>الزمن</h3><p>النهار والليل، وقطار الأسبوع، واليوم وغدًا، والشهور الهجرية.</p><span class="pr" data-pr="math8"></span></button>
+      </div>
+      <div class="games" data-lv="1">
+        <button class="game" data-game="num" style="--a:#fdd835;--b:#e53935"><span class="ic">🔢</span><h3>الأرقام</h3><p>لكل رقم لون مونتسوري وشكل يشبهه (٩ مصاصة 🍭)، وبرج المكعبات يبحث عن رقمه.</p><span class="pr" data-pr="num"></span></button>
+        <button class="game" data-game="math9" style="--a:#e53935;--b:#fdd835"><span class="ic">✏️</span><h3>رسّام الأرقام</h3><p>تتبّع الرقم بإصبعك ثم اكتبه من ذاكرتك (١–٢٠)، والأعداد الكبيرة حتى ٥٠.</p><span class="pr" data-pr="math9"></span></button>
+        <button class="game" data-game="math10" style="--a:#ffb300;--b:#1a3fb0"><span class="ic">🟨</span><h3>عائلة العشرة</h3><p>الأعداد ١١–٢٠ بعصا الخرز الذهبية ولوحة السحر.</p><span class="pr" data-pr="math10"></span></button>
+        <button class="game" data-game="math13" style="--a:#e53935;--b:#1e6fd9"><span class="ic">📏</span><h3>مونتسوري الأعداد</h3><p>قضبان الأعداد، وصندوق المغازل والصفر، والزوجي والفردي.</p><span class="pr" data-pr="math13"></span></button>
+      </div>
+      <div class="games" data-lv="2">
+        <button class="game" data-game="math11" style="--a:#8e24aa;--b:#2e9d3a"><span class="ic">🪜</span><h3>الترتيب</h3><p>الدرج السحري، والعدّ التنازلي للصاروخ، والرقم الناقص.</p><span class="pr" data-pr="math11"></span></button>
+        <button class="game" data-game="math12" style="--a:#2e9d3a;--b:#e53935"><span class="ic">🐊</span><h3>المقارنة</h3><p>التمساح الجائع، وميزان الأعداد، وسباق الأبراج.</p><span class="pr" data-pr="math12"></span></button>
+        <button class="game" data-game="math14" style="--a:#ef5350;--b:#ffb300"><span class="ic">🏠</span><h3>بيت الأعداد</h3><p>مكونات العدد: وزّع الشبابيك يمينًا ويسارًا، والشبابيك الناقصة، والبيت كله.</p><span class="pr" data-pr="math14"></span></button>
+        <button class="game" data-game="math15" style="--a:#e53935;--b:#2e9d3a"><span class="ic">🧺</span><h3>سلة الجمع</h3><p>مفهوم الجمع: سلة التفاح، وحوض السمك، وجملة الجمع.</p><span class="pr" data-pr="math15"></span></button>
+        <button class="game" data-game="math16" style="--a:#29b6f6;--b:#ffb300"><span class="ic">🐦</span><h3>عصافير الطرح</h3><p>مفهوم الطرح: العصافير تطير، والضفدع يقفز للخلف، وجملة الطرح.</p><span class="pr" data-pr="math16"></span></button>
+        <button class="game" data-game="math17" style="--a:#e09a00;--b:#1e6fd9"><span class="ic">🟨</span><h3>العشرات والآحاد</h3><p>الأعداد من ٢١ إلى ٥٠ بعصي الخرز الذهبية: اصنع العدد، واقرأه، ولوحة الأعداد.</p><span class="pr" data-pr="math17"></span></button>
+        <button class="game" data-game="math18" style="--a:#26a69a;--b:#ffb300"><span class="ic">🐍</span><h3>ثعبان العشرة</h3><p>جمع ناتجه أكبر من ١٠ بلعبة الثعبان من مونتسوري: عُدّ حتى عشرة، ونكمل العشرة.</p><span class="pr" data-pr="math18"></span></button>
+        <button class="game" data-game="math19" style="--a:#2e9d3a;--b:#e53935"><span class="ic">🧮</span><h3>خرز الجمع والطرح</h3><p>جمع وطرح عددين من رقمين بالخرز الذهبي، والمسألة العمودية: الآحاد أولًا ثم العشرات.</p><span class="pr" data-pr="math19"></span></button>
+      </div>
+    </div>
+  </section>
+</div>
+
+<div class="wrap">
+<p class="copyright">© ٢٠٢٦ <b>أحمد حازم عبد الله</b> — جميع الحقوق محفوظة.<br>لا يجوز نسخ أو استخدام أو إعادة نشر أي جزء من هذه المنصة أو ألعابها أو محتواها أو أفكارها دون إذن مسبق من صاحبها.</p></div>
+<div id="gameWrap" hidden><iframe id="gameFrame" title="اللعبة" allow="gamepad; fullscreen; autoplay; microphone"></iframe><button id="gameHold" title="إذا علقت اللعبة: اضغط مطولًا" aria-label="إذا علقت اللعبة اضغط مطولًا">🔄</button><button id="gameSnap" title="التقاط شاهد: صورة للعبة عليها اسم الطالب والهدف" aria-label="التقاط شاهد">📷</button></div>
+<div class="confirm" id="evBox" hidden><div class="panel"><h3>📷 الشاهد</h3><img id="evImg" alt="صورة الشاهد"><label class="note" for="evGoal">الهدف (يمكنك تعديله، ويُحفظ لهذه اللعبة):</label><textarea id="evGoal"></textarea><div class="row"><button class="btn primary" id="evKeep" hidden>📁 حفظ في سجل الشواهد</button><button class="btn" id="evSave">💾 حفظ في الجهاز</button><button class="btn" id="evShare" hidden>📤 مشاركة</button><button class="btn" id="evClose">إغلاق والعودة للعبة</button></div><div class="msg" id="evMsg" hidden></div></div></div>
+<div class="confirm" id="evView" hidden><div class="panel"><h3 id="evvTitle"></h3><p class="note" id="evvMeta"></p><img id="evvImg" alt="الشاهد"><div class="row" style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap"><button class="btn primary" id="evvSave">💾 حفظ في الجهاز</button><button class="btn danger" id="evvDel" hidden>🗑 حذف من السجل</button><button class="btn" id="evvClose">إغلاق</button></div></div></div>
+<div class="confirm" id="gameStuck" hidden><div class="panel"><h3 id="stuckTitle">هل علقت اللعبة؟</h3><p class="note" id="stuckText" style="margin:10px 0 14px">تقدّم الطالب محفوظ، ولن يضيع شيء.</p><div class="row"><button class="btn primary" id="stuckRetry">🔄 أعد تشغيل اللعبة</button><button class="btn" id="stuckBack">↩️ ارجع إلى الألعاب</button><button class="btn" id="stuckStay">أكمل اللعب</button></div></div></div>
+<div class="update" id="updateBar" hidden>🔄 يوجد تحديث جديد للألعاب <button class="btn sm" id="btnUpdate" style="background:#fff;color:#14532d">تحديث الآن</button></div>
+<div class="confirm" id="confirmBox" hidden><div class="panel"><h3 id="cTitle"></h3><p id="cText" class="note"></p><div style="display:flex;gap:10px;justify-content:center"><button class="btn danger" id="cYes">نعم، احذف</button><button class="btn" id="cNo">إلغاء</button></div></div></div>
+
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+<script src="config.js"></script>
+<script>
+(function(){
+'use strict';
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const AR=n=>Number(n).toLocaleString('ar-EG');
+const VERSION=window.HUROOF_VERSION||'1';
+// the public platform: chosen games only, open sign-up for teachers (no school code), no school name or logo
+const PUB=!!window.HUROOF_PUBLIC, PUBGAMES=['huroof','math1','math2','math3','num','math4','math5','math6','math7','math8','math9','math10','math11','math12','math13','math14','math15','math16','math17','math18','math19'];
+if(PUB){ document.body.classList.add('pub'); $$('.brand .logo').forEach(e=>e.hidden=false);
+ $('#heroText').textContent='ألعاب تعليمية ممتعة: مغامرات الحروف، والرياضيات من المفاهيم الأولى حتى الجمع والطرح. يُحفظ تقدّم كل طالب في السحابة ويظهر على أي جهاز.';
+ $$('.game').forEach(g=>{ if(!PUBGAMES.includes(g.dataset.game)) g.remove(); });
+ // a level left without games disappears; a section left with one level loses its level buttons
+ $$('.sectbox').forEach(box=>{ box.querySelectorAll('.games[data-lv]').forEach(gr=>{ if(!gr.querySelector('.game')){ const b=box.querySelector(`.lvbtn[data-lv="${gr.dataset.lv}"]`); if(b) b.remove(); gr.remove(); } }); const lv=box.querySelector('.lvls'); if(lv&&lv.querySelectorAll('.lvbtn').length<2) lv.hidden=true; });
+ const ar=$('.sectbtn[data-sect="ar"] small'); if(ar) ar.textContent='مغامرات الحروف'; }
+const VIEWS=['vLoading','vAuth','vParent','vTeacher','vHub','vAdmin','vEvidence'];
+// the waiting spinner never spins forever: after 20 s it offers a way forward
+let slowT=0;
+function view(id){ VIEWS.forEach(v=>$('#'+v).hidden=v!==id); window.scrollTo(0,0); const tt=$('#ttabs'); if(tt) tt.hidden=!(me&&['vHub','vTeacher','vParent','vEvidence'].includes(id)); clearTimeout(slowT); const sb=$('#slowBox'); if(sb){ sb.hidden=true; if(id==='vLoading') slowT=setTimeout(()=>sb.hidden=false,20000); } }
+slowT=setTimeout(()=>{ const sb=$('#slowBox'); if(sb) sb.hidden=false; },20000);
+// a request to the cloud can wait forever on a weak network (writes never answer while offline), so nothing waits on one without a limit
+const limit=(p,ms)=>Promise.race([p,new Promise((_,no)=>setTimeout(()=>no({code:'unavailable'}),ms))]);
+function msg(el,text,ok){ el.hidden=!text; el.textContent=text||''; el.className='msg '+(ok?'ok':'err'); }
+const AV=['🦁','🐯','🐼','🦊','🐸','🐵','🐰','🐨','🦄','🐙','🐬','🦉'], COL=['#ff9a1f','#3fa9ff','#3fd17a','#c86adf','#ff6b8a','#2fc6c0','#f2c230','#ff7a4d'];
+const avatarOf=s=>{ let h=0; for(const c of s) h=(h*31+c.charCodeAt(0))>>>0; return {e:AV[h%AV.length],c:COL[(h>>3)%COL.length]}; };
+const fmtCode=c=>c.replace(/(.{4})(?=.)/g,'$1-');
+const normCode=c=>(c||'').toUpperCase().replace(/[^A-Z0-9]/g,'');
+function genCode(n){ const a='ABCDEFGHJKLMNPQRSTUVWXYZ23456789'; const r=new Uint32Array(n); crypto.getRandomValues(r); return [...r].map(x=>a[x%a.length]).join(''); }
+
+/* ---------- Firebase ---------- */
+if(!window.firebase||!window.HUROOF_FIREBASE){ clearTimeout(slowT); $('#vLoading').innerHTML='<div class="panel slow"><p>تعذّر الاتصال بخدمة الحسابات. تحقق من الإنترنت.</p><p style="margin-top:12px"><button class="btn primary" onclick="location.reload()">🔄 حاول مرة أخرى</button></p></div>'; return; }
+firebase.initializeApp(window.HUROOF_FIREBASE);
+const auth=firebase.auth(), db=firebase.firestore(), TS=()=>firebase.firestore.FieldValue.serverTimestamp();
+const ERR={'auth/email-already-in-use':'هذا البريد مسجّل من قبل. اختر «تسجيل الدخول».','auth/invalid-email':'البريد الإلكتروني غير صحيح.','auth/weak-password':'كلمة المرور قصيرة، اكتب ٦ أحرف على الأقل.','auth/invalid-credential':'البريد أو كلمة المرور غير صحيحة.','auth/wrong-password':'البريد أو كلمة المرور غير صحيحة.','auth/user-not-found':'لا يوجد حساب بهذا البريد.','auth/too-many-requests':'محاولات كثيرة. انتظر قليلًا ثم حاول مرة أخرى.','auth/network-request-failed':'لا يوجد اتصال بالإنترنت.','permission-denied':'لا تملك صلاحية لهذا الإجراء.','not-found':'الرمز غير صحيح. تأكد منه مع المعلم.','unavailable':'لا يوجد اتصال بالإنترنت.'};
+const errText=e=>ERR[e&&e.code]||('حدث خطأ: '+((e&&e.message)||e));
+
+/* ---------- auth screen ---------- */
+let mode='in', role='parent', me=null;
+function setMode(m){ mode=m; $('#tabIn').setAttribute('aria-selected',String(m==='in')); $('#tabUp').setAttribute('aria-selected',String(m==='up')); $('#fName').hidden=m==='in'; $('#fRole').hidden=m==='in'; $('#fCode').hidden=PUB||m==='in'||role!=='teacher'; $('#passHint').hidden=m==='in'; $('#btnAuth').textContent=m==='in'?'دخول':'إنشاء الحساب'; $('#inPass').autocomplete=m==='in'?'current-password':'new-password'; msg($('#authErr')); msg($('#authOk')); }
+$('#tabIn').onclick=()=>setMode('in'); $('#tabUp').onclick=()=>setMode('up');
+$$('.role').forEach(b=>b.onclick=()=>{ role=b.dataset.role; $$('.role').forEach(x=>x.setAttribute('aria-pressed',String(x===b))); setMode('up'); });
+$('#fAuth').addEventListener('submit',async e=>{ e.preventDefault(); const email=$('#inEmail').value.trim(), pass=$('#inPass').value, btn=$('#btnAuth'); msg($('#authErr')); btn.disabled=true;
+ try{
+  if(mode==='in'){ await auth.signInWithEmailAndPassword(email,pass); }
+  else { const name=$('#inName').value.trim(); if(!name){ throw {message:'اكتب اسمك.'}; } const code=$('#inCode').value.trim().toUpperCase();
+   if(role==='teacher'&&!code&&!PUB) throw {message:'اكتب رمز المعلم.'};
+   signingUp=true; const cred=await auth.createUserWithEmailAndPassword(email,pass); await cred.user.updateProfile({displayName:name});
+   if(role==='teacher'){ try{ await db.doc('teachers/'+cred.user.uid).set({code,name,createdAt:TS()}); }catch(err){ await cred.user.delete().catch(()=>{}); signingUp=false; throw {message:'رمز المعلم غير صحيح. لم يُنشأ الحساب.'}; } }
+   else await db.doc('users/'+cred.user.uid).set({name,role:'parent',createdAt:TS()});
+   signingUp=false; route(cred.user); }
+ }catch(err){ signingUp=false; msg($('#authErr'),errText(err)); }
+ btn.disabled=false; });
+$('#btnForgot').onclick=async()=>{ const email=$('#inEmail').value.trim(); if(!email){ msg($('#authErr'),'اكتب بريدك الإلكتروني أولًا ثم اضغط «نسيت كلمة المرور».'); return; } try{ auth.languageCode='ar'; await auth.sendPasswordResetEmail(email); msg($('#authOk'),'أرسلنا رابط تغيير كلمة المرور إلى بريدك.',true); msg($('#authErr')); }catch(err){ msg($('#authErr'),errText(err)); } };
+$('#btnLogout').onclick=async()=>{ await stopPlayer(); await auth.signOut(); };
+$('#btnHome').onclick=()=>{ closeGame(); showTab(player?'games':'students'); };
+
+let signingUp=false;
+auth.onAuthStateChanged(u=>{ if(signingUp) return; if(u) route(u); else { me=null; resumed=false; $('#who').hidden=true; if(player&&player.guest) return; view('vAuth'); setMode('in'); if(blockedMsg){ msg($('#authErr'),blockedMsg); blockedMsg=''; } } });
+let blockedMsg='';
+async function route(u){ view('vLoading'); let teacher=false, admin=false, blocked=false, noNet=false;
+ try{ blocked=(await limit(db.doc('blocked/'+u.uid).get(),15000)).exists; }catch(e){}
+ if(blocked){ blockedMsg='تم إيقاف هذا الحساب. تواصل مع إدارة المدرسة.'; await auth.signOut(); return; }
+ try{ teacher=(await limit(db.doc('teachers/'+u.uid).get(),15000)).exists; }catch(e){ noNet=true; }
+ // without an answer we can't tell a teacher from a parent: offer to try again instead of opening the wrong page
+ if(noNet){ clearTimeout(slowT); $('#slowBox').hidden=false; return; }
+ try{ admin=(await limit(db.doc('admins/'+u.uid).get(),15000)).exists; }catch(e){}
+ // keep the e-mail on the profile so the admin can tell accounts apart (not awaited: a write never answers while offline)
+ (teacher?db.doc('teachers/'+u.uid).update({email:u.email}):db.doc('users/'+u.uid).set({email:u.email,name:u.displayName||''},{merge:true})).catch(()=>{});
+ me={uid:u.uid,name:u.displayName||u.email,teacher,admin}; $('#whoName').textContent=(admin?'🛡️ ':teacher?'🧑‍🏫 ':'👨‍👩‍👧 ')+me.name; $('#who').hidden=false; $('#btnAdmin').hidden=!admin; $('#adminClaim').hidden=admin; home(); }
+// the signed-in home is a small tab row: 🎮 games (the main page), 👥 students, 📊 progress (teachers only)
+let tab='games', resumed=false;
+const lastKey=()=>'last_student_'+(me?me.uid:'');
+function home(){ if(!me){ view('vAuth'); return; }
+ $('#tabStudents').textContent=me.teacher?'👥 الطلاب':'👨‍👩‍👧 أطفالي'; $('#tabProgress').hidden=!me.teacher; $('#tabParents').hidden=!me.teacher;
+ // right after signing in, go straight back to the student who played last on this device
+ if(!player&&!resumed){ resumed=true; let last=null; try{ last=JSON.parse(localStorage.getItem(lastKey())||'null'); }catch(e){} if(last&&last.sid){ startPlayer(last); return; } }
+ showTab(player?'games':'students'); }
+function showTab(t){ if(!me) return; if((t==='progress'||t==='parents')&&!me.teacher) t='students';
+ if(t==='evidence'){ tab=t; $$('#ttabs [data-tab]').forEach(b=>b.setAttribute('aria-selected',String(b.dataset.tab===t))); view('vEvidence'); loadEvidenceTab(); return; } tab=t; $$('#ttabs [data-tab]').forEach(b=>b.setAttribute('aria-selected',String(b.dataset.tab===t)));
+ if(t==='games'){ if(player){ view('vHub'); showHubProgress(); return; } tab='students'; $$('#ttabs [data-tab]').forEach(b=>b.setAttribute('aria-selected',String(b.dataset.tab==='students'))); t='students'; setTimeout(()=>{ const m=me.teacher?$('#pickMsg'):$('#linkMsg'); msg(m,'اختر طالبًا أولًا، ثم تظهر الألعاب 👇',true); },50); }
+ if(me.teacher){ view('vTeacher'); $('#adminClaim').hidden=me.admin||t!=='students'; $('#tStudents').hidden=t!=='students'; $('#tProgress').hidden=t!=='progress'; $('#tParents').hidden=t!=='parents'; if(t==='progress') loadProgress(); else if(t==='parents') loadParents(); else loadStudents(); }
+ else { view('vParent'); loadParent(); } }
+$$('#ttabs [data-tab]').forEach(b=>b.onclick=()=>{ closeGame(); msg($('#pickMsg')); showTab(b.dataset.tab); });
+
+/* ---------- progress summaries ---------- */
+const GAMEKEYS={huroof:['huroof_progress'],ayn:['ayn_progress'],harakat:['hrk2_progress','hrk2_medals'],blend:['blend_progress','blend_medals'],math1:['math1_progress'],math2:['math2_progress'],math3:['math3_progress'],noor:['noor_progress','noor_medals'],fahm:['fahm_progress','fahm_medals'],num:['num_progress','num_medals'],math4:['math4_progress'],math5:['math5_progress'],math6:['math6_progress'],math7:['math7_progress'],math8:['math8_progress'],math9:['math9_progress'],math10:['math10_progress'],math11:['math11_progress'],math12:['math12_progress'],math13:['math13_progress'],math14:['math14_progress'],math15:['math15_progress'],math16:['math16_progress'],math17:['math17_progress'],math18:['math18_progress'],math19:['math19_progress']};
+// the reading lessons, shown on the hub unit by unit (lesson id, number of stages)
+const UNITS={fatha:[['fl',5],['fw',3],['fs',2]],kasra:[['kl',5],['fk',2],['kw',2],['ks',2]],damma:[['dl',5],['mx',2],['dw',2],['rv',2]],madd:[['ma',2],['my',2],['mw',2]],sukun:[['sk',3],['sh',2],['ss',1]],tanween:[['tn',3],['tx',2],['tw',2]]};
+const CPT=[['math4',3],['math5',3],['math6',3],['math7',4],['math8',5]], NUMG=[['math9',5],['math10',3],['math11',3],['math12',3],['math13',3],['math14',3],['math15',3],['math16',3],['math17',3],['math18',3],['math19',3]];
+const parse=v=>{ try{ return v?JSON.parse(v):null; }catch(e){ return null; } };
+function summarize(data){ // data: {game:{key:jsonString}}
+ const g=k=>data[k]||{}; const s={};
+ const hp=parse(g('huroof').huroof_progress)||{}; s.huroof=Object.values(hp).filter(x=>x>0).length;
+ const ap=parse(g('ayn').ayn_progress)||{}; s.aynLesson=(ap.lesson||[]).filter(x=>x>0).length; s.aynRace=Object.keys(ap.race||{}).length; s.aynBuild=Object.keys(ap.build||{}).length;
+ const kp=parse(g('harakat').hrk2_progress)||{}; s.harakat=Object.keys(kp).filter(k=>k!=='*').length; s.hMedals=+(parse(g('harakat').hrk2_medals)||0);
+ const bp=parse(g('blend').blend_progress)||{}; s.blend=['m2','m3','race'].filter(k=>bp[k]).length; s.bMedals=+(parse(g('blend').blend_medals)||0);
+ const mp=parse(g('math1').math1_progress)||{}; s.colors=((mp.colors||{}).mastered||[]).length; s.shapes=((mp.shapes||{}).mastered||[]).length;
+ const lp=parse(g('math2').math2_progress)||{}; s.longshort=['snake','train','ride','rubber'].filter(k=>lp[k]&&(lp[k].stars>0||lp[k].best>0)).length;
+ const m3=parse(g('math3').math3_progress)||{}; s.bigsmall=['balloon','beasts','clothes','dolls'].filter(k=>m3[k]&&(m3[k].stars>0||m3[k].best>0)).length;
+ const np=parse(g('noor').noor_progress)||{}; s.noor=Object.values(np).reduce((a,v)=>a+(Array.isArray(v)?v.filter(x=>x>0).length:0),0); s.nMedals=+(parse(g('noor').noor_medals)||0);
+ const fp=parse(g('fahm').fahm_progress)||{}; s.fahm=Object.values(fp).reduce((a,v)=>a+(Array.isArray(v)?v.filter(x=>x>0).length:0),0);
+ // the 2D concept games: activities finished with at least one star
+ s.cpt={}; s.concepts=0; for(const [gm,n] of CPT){ const p=parse(g(gm)[gm+'_progress'])||{}; const d=Object.keys(p).filter(k=>k[0]!=='_'&&p[k]&&p[k].stars>0).length; s.cpt[gm]=[d,n]; s.concepts+=d; }
+ const up=parse(g('num').num_progress)||{}; s.num=Object.values(up).reduce((a,v)=>a+(Array.isArray(v)?v.filter(x=>x>0).length:0),0);
+ s.units={}; for(const u in UNITS){ let d=0,n=0; for(const [id,k] of UNITS[u]){ n+=k; d+=Array.isArray(np[id])?np[id].filter(x=>x>0).length:0; } s.units[u]=[d,n]; }
+ s.numg=0; for(const [gm,n] of NUMG){ const p=parse(g(gm)[gm+'_progress'])||{}; const d=Object.keys(p).filter(k=>k[0]!=='_'&&p[k]&&p[k].stars>0).length; s.cpt[gm]=[d,n]; s.numg+=d; }
+ s.medals=s.hMedals+s.bMedals; return s; }
+const bar=(n,of)=>`<div class="bar" title="${AR(n)} من ${AR(of)}"><i style="width:${Math.round(100*Math.min(1,n/of))}%"></i></div><small>${AR(n)} / ${AR(of)}</small>`;
+async function readProgress(sid){ const out={}; const docs=await limit(Promise.all(Object.keys(GAMEKEYS).map(g=>db.doc(`students/${sid}/progress/${g}`).get())),20000); docs.forEach(d=>{ if(d.exists) out[d.id]=(d.data().data)||{}; }); return out; }
+
+/* ---------- teacher ---------- */
+// every student the page knows about: name, photo, linked parents (filled by the students, parents and children lists)
+const STU={};
+const phHTML=(id,photo)=>{ const a=avatarOf(id||'guest'); return photo?`<img class="ph" src="${photo}" alt="">`:`<span class="ph" style="--c:${a.c}">${a.e}</span>`; };
+function setPlayerAv(){ const el=$('#pAv'); if(!el||!player) return; const s=STU[player.sid], a=avatarOf(player.sid||'guest'); if(s&&s.photo){ el.innerHTML=`<img class="ph" src="${s.photo}" alt="">`; el.style.background='none'; } else { el.textContent=a.e; el.style.background=''; el.style.setProperty('--c',a.c); } }
+async function fetchMyStudents(){ const qs=await limit(db.collection('students').where(me.teacher?'teacherUid':'parentUids',me.teacher?'==':'array-contains',me.uid).get(),20000);
+ return qs.docs.map(d=>{ const x=d.data(), r={id:d.id,name:x.name,photo:x.photo||'',parents:(x.parentUids||[]).length}; STU[d.id]=r; return r; }).sort((a,b)=>a.name.localeCompare(b.name,'ar')); }
+// the students tab: one row each, the photo on the right of the name, the buttons on the left
+async function loadStudents(){ const box=$('#sList'); box.innerHTML='<div class="spin"></div>';
+ try{ const rows=await fetchMyStudents();
+  box.innerHTML=rows.length?rows.map(r=>{ const on=player&&player.sid===r.id; return `<div class="scard${on?' on':''}">${phHTML(r.id,r.photo)}<div class="nm"><b>${esc(r.name)}</b><small>${on?'🎮 يلعب الآن':r.parents?`👨‍👩‍👧 مرتبط بـ ${AR(r.parents)} ولي أمر`:'لم يرتبط ولي أمر بعد'}</small></div><div class="acts"><button class="btn sm primary" data-play="${r.id}" data-name="${esc(r.name)}">▶ العب</button><button class="btn sm" data-photo="${r.id}" title="صورة الطالب">📷 الصورة</button><button class="btn sm danger" data-del="${r.id}" data-name="${esc(r.name)}" title="حذف الطالب">🗑</button></div></div>`; }).join(''):'<p class="note">أضف طلابك ليظهروا هنا.</p>';
+  if(!rows.length) $('.addbox').open=true; setPlayerAv();
+ }catch(e){ box.innerHTML=`<div class="msg err">${esc(errText(e))}</div>`; } }
+// the student's photo: made small (a square of 160 px) and kept in the student's own record, seen only by the teacher and the linked parents
+let photoFor=null;
+function squareJPEG(file,size){ return new Promise((ok,no)=>{ const im=new Image(), u=URL.createObjectURL(file); im.onload=()=>{ const c=document.createElement('canvas'); c.width=c.height=size; const x=c.getContext('2d'), s=Math.min(im.width,im.height); x.drawImage(im,(im.width-s)/2,(im.height-s)/2,s,s,0,0,size,size); URL.revokeObjectURL(u); ok(c.toDataURL('image/jpeg',.82)); }; im.onerror=()=>{ URL.revokeObjectURL(u); no(new Error('img')); }; im.src=u; }); }
+$('#photoIn').addEventListener('change',async e=>{ const f=e.target.files[0], sid=photoFor; e.target.value=''; if(!f||!sid) return;
+ try{ const ph=await squareJPEG(f,160); await limit(db.doc('students/'+sid).update({photo:ph}),15000); if(STU[sid]) STU[sid].photo=ph; msg($('#addMsg'),'حُفظت صورة الطالب ✅',true); setPlayerAv(); loadStudents(); }catch(err){ msg($('#addMsg'),'تعذّر حفظ الصورة: '+errText(err)); } });
+// the parents tab: the joining code of each student, and a ready WhatsApp message
+async function loadParents(){ const box=$('#pList'); box.innerHTML='<div class="spin"></div>';
+ try{ const rows=await fetchMyStudents();
+  box.innerHTML=rows.length?rows.map(r=>`<div class="scard">${phHTML(r.id,r.photo)}<div class="nm"><b>${esc(r.name)}</b><small>رمز الربط: <span dir="ltr" style="white-space:nowrap;font-weight:800;color:var(--gold)">${fmtCode(r.id)}</span> · ${r.parents?`مرتبط بـ ${AR(r.parents)} ولي أمر ✅`:'لم يرتبط أحد بعد'}</small></div><div class="acts"><button class="btn sm" data-copy="${r.id}">🔗 نسخ الرمز</button><a class="btn sm primary" target="_blank" rel="noopener" href="https://wa.me/?text=${encodeURIComponent(`السلام عليكم ورحمة الله، هذا رمز ربط الطالب ${r.name} في منصة التعلم باللعب: ${fmtCode(r.id)}\nافتح الموقع ${location.origin} ثم أنشئ حساب ولي أمر، واكتب الرمز في «ربط طفل جديد» لتتابع تقدّمه وشواهده.`)}">📲 واتساب</a></div></div>`).join(''):'<p class="note">أضف طلابك أولًا من تبويب الطلاب.</p>';
+ }catch(e){ box.innerHTML=`<div class="msg err">${esc(errText(e))}</div>`; } }
+$('#pList').addEventListener('click',async e=>{ const c=e.target.closest('[data-copy]'); if(!c) return; const t='رمز الدعوة لمنصة التعلم باللعب: '+fmtCode(c.dataset.copy); try{ await navigator.clipboard.writeText(t); msg($('#parMsg'),'نُسخ الرمز: '+fmtCode(c.dataset.copy),true); }catch(_){ msg($('#parMsg'),'الرمز: '+fmtCode(c.dataset.copy),true); } });
+const loadTeacher=()=>tab==='progress'?loadProgress():loadStudents();
+async function loadProgress(){ const tb=$('#tBody'); tb.innerHTML='<tr><td colspan="17"><div class="spin"></div></td></tr>';
+ try{ const qs=await limit(db.collection('students').where('teacherUid','==',me.uid).get(),20000); const rows=await Promise.all(qs.docs.map(async d=>{ const st=d.data(); const pr=await readProgress(d.id).catch(()=>({})); return {id:d.id,name:st.name,parents:(st.parentUids||[]).length,s:summarize(pr)}; }));
+  rows.sort((a,b)=>a.name.localeCompare(b.name,'ar')); $('#teacherEmpty').hidden=rows.length>0;
+  tb.innerHTML=rows.map(r=>{ const a=avatarOf(r.id); return `<tr><td><b>${a.e} ${esc(r.name)}</b><br><small class="note">${r.parents?`مرتبط بـ ${AR(r.parents)} ولي أمر`:'لم يرتبط ولي أمر بعد'}</small></td>
+   <td><span class="code">${fmtCode(r.id)}</span> <button class="btn sm" data-copy="${r.id}">نسخ</button></td>
+   <td>${bar(r.s.huroof,28)}</td><td>${bar(r.s.aynLesson,4)}<small>سباق: ${AR(r.s.aynRace)} حرفًا</small></td><td>${bar(r.s.harakat,28)}</td><td>${bar(r.s.blend,3)}</td><td>${bar(r.s.noor,51)}</td><td>${bar(r.s.fahm,14)}</td><td>${bar(r.s.colors,10)}</td><td>${bar(r.s.shapes,9)}</td><td>${bar(r.s.longshort,4)}</td><td>${bar(r.s.bigsmall,4)}</td><td>${bar(r.s.num,12)}</td><td>${bar(r.s.concepts,18)}</td><td>${bar(r.s.numg,35)}</td><td><b>🏅 ${AR(r.s.medals)}</b></td>
+   <td style="white-space:nowrap"><button class="btn sm primary" data-play="${r.id}" data-name="${esc(r.name)}">▶ العب</button> <button class="btn sm danger" data-del="${r.id}" data-name="${esc(r.name)}">حذف</button></td></tr>`; }).join('');
+ }catch(e){ tb.innerHTML=`<tr><td colspan="17"><div class="msg err">${esc(errText(e))}</div></td></tr>`; } }
+$('#fAdd').addEventListener('submit',async e=>{ e.preventDefault(); const name=$('#inStudent').value.trim(); if(!name){ msg($('#addMsg'),'اكتب اسم الطالب.'); return; } $('#btnAdd').disabled=true;
+ try{ const id=genCode(10); await limit(db.doc('students/'+id).set({name,teacherUid:me.uid,parentUids:[],createdAt:TS()}),15000); $('#inStudent').value=''; msg($('#addMsg'),`أُضيف ${name}. رمز الدعوة لولي أمره: ${fmtCode(id)}`,true); loadTeacher(); }catch(err){ msg($('#addMsg'),errText(err)); }
+ $('#btnAdd').disabled=false; });
+$('#btnRefresh').onclick=()=>loadStudents(); $('#btnRefresh2').onclick=()=>loadProgress();
+const onStudentClick=async e=>{ const c=e.target.closest('[data-copy]'), p=e.target.closest('[data-play]'), d=e.target.closest('[data-del]'), ph=e.target.closest('[data-photo]');
+ if(ph){ photoFor=ph.dataset.photo; $('#photoIn').click(); return; }
+ if(c){ const old=c.textContent, t='رمز الدعوة لمنصة التعلم باللعب: '+fmtCode(c.dataset.copy); try{ await navigator.clipboard.writeText(t); c.textContent='✓'; msg($('#addMsg'),'نُسخ رمز الدعوة: '+fmtCode(c.dataset.copy),true); }catch(_){ msg($('#addMsg'),'رمز الدعوة: '+fmtCode(c.dataset.copy),true); } setTimeout(()=>c.textContent=old,2000); }
+ if(p) startPlayer({sid:p.dataset.play,name:p.dataset.name});
+ if(d){ if(await ask('حذف '+d.dataset.name+'؟','سيُحذف الطالب وكل تقدّمه وشواهده، ولن يستطيع ولي الأمر رؤيته بعد ذلك. لا يمكن التراجع.')){ try{ for(const g of Object.keys(GAMEKEYS)) await db.doc(`students/${d.dataset.del}/progress/${g}`).delete();
+   try{ const ev=await db.collection(`students/${d.dataset.del}/evidence`).get(); for(const x of ev.docs){ await db.doc(`students/${d.dataset.del}/evidenceImg/${x.id}`).delete(); await x.ref.delete(); } }catch(_){} await db.doc('students/'+d.dataset.del).delete(); if(player&&player.sid===d.dataset.del){ await stopPlayer(); try{ localStorage.removeItem(lastKey()); }catch(_){} } loadTeacher(); }catch(err){ alertMsg(errText(err)); } } } };
+$('#tBody').addEventListener('click',onStudentClick); $('#sList').addEventListener('click',onStudentClick);
+function ask(t,x){ return new Promise(res=>{ $('#cTitle').textContent=t; $('#cText').textContent=x; $('#confirmBox').hidden=false; $('#cNo').focus(); $('#cYes').onclick=()=>{ $('#confirmBox').hidden=true; res(true); }; $('#cNo').onclick=()=>{ $('#confirmBox').hidden=true; res(false); }; }); }
+function alertMsg(t){ msg($('#addMsg'),t); }
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+/* ---------- parent ---------- */
+async function loadParent(){ const box=$('#parentKids'); box.innerHTML='<div class="spin"></div>';
+ try{ const qs=await limit(db.collection('students').where('parentUids','array-contains',me.uid).get(),20000); $('#parentEmpty').hidden=qs.size>0;
+  const cards=await Promise.all(qs.docs.map(async d=>{ const st=d.data(); const s=summarize(await readProgress(d.id).catch(()=>({}))); const a=avatarOf(d.id);
+   STU[d.id]={id:d.id,name:st.name,photo:st.photo||'',parents:(st.parentUids||[]).length};
+   return `<button class="kid" data-play="${d.id}" data-name="${esc(st.name)}" style="--c:${a.c}">${phHTML(d.id,st.photo)}<b>${esc(st.name)}</b><small>🦁 ${AR(s.huroof)}/٢٨ حرفًا · 🏅 ${AR(s.medals)}</small><span class="btn sm primary">▶ العب</span></button>`; }));
+  box.innerHTML=cards.join(''); }catch(e){ box.innerHTML=`<div class="msg err">${esc(errText(e))}</div>`; } }
+$('#parentKids').addEventListener('click',e=>{ const p=e.target.closest('[data-play]'); if(p) startPlayer({sid:p.dataset.play,name:p.dataset.name}); });
+$('#fLink').addEventListener('submit',async e=>{ e.preventDefault(); const code=normCode($('#inLink').value); const m=$('#linkMsg'); if(code.length<10){ msg(m,'الرمز قصير. اكتبه كما أرسله المعلم.'); return; } $('#btnLink').disabled=true;
+ try{ await limit(db.doc('students/'+code).update({parentUids:firebase.firestore.FieldValue.arrayUnion(me.uid)}),15000); $('#inLink').value=''; msg(m,'تم ربط الطفل بحسابك 🎉',true); loadParent(); }catch(err){ msg(m,err.code==='permission-denied'?'الرمز غير صحيح، أو وصل الطفل للحد الأقصى من أولياء الأمور.':errText(err)); }
+ $('#btnLink').disabled=false; });
+
+/* ---------- admin: remove (block) teachers and parents ---------- */
+$('#fAdmin').addEventListener('submit',async e=>{ e.preventDefault(); const code=$('#inAdmin').value.trim().toUpperCase(), m=$('#adminClaimMsg'); if(!code){ msg(m,'اكتب رمز الإدارة.'); return; }
+ try{ await db.doc('admins/'+me.uid).set({code,createdAt:TS()}); me.admin=true; $('#btnAdmin').hidden=false; $('#adminClaim').hidden=true; $('#whoName').textContent='🛡️ '+me.name; loadAdmin(); }catch(err){ msg(m,'رمز الإدارة غير صحيح.'); } });
+$('#btnAdmin').onclick=async()=>{ await stopPlayer(); loadAdmin(); };
+$('#btnAdminRefresh').onclick=()=>loadAdmin();
+let adminData=null;
+const amsg=(t,ok)=>msg($('#adminMsg'),t,ok);
+async function loadAdmin(){ if(!me||!me.admin) return; view('vAdmin'); amsg(''); ['#aTeachers','#aParents','#aBlocked'].forEach(s=>$(s).innerHTML='<tr><td colspan="4"><div class="spin"></div></td></tr>');
+ try{ const [ts,us,bs,ss]=await Promise.all([db.collection('teachers').get(),db.collection('users').get(),db.collection('blocked').get(),db.collection('students').get()]);
+  const students=ss.docs.map(d=>({id:d.id,...d.data()})); adminData={students};
+  const none='<tr><td colspan="4" class="note">لا يوجد.</td></tr>';
+  $('#aTeachers').innerHTML=ts.docs.map(d=>{ const t=d.data(), n=students.filter(s=>s.teacherUid===d.id).length, self=d.id===me.uid; return `<tr><td><b>${esc(t.name||'—')}</b>${self?' <small class="note">(أنت)</small>':''}</td><td dir="ltr">${esc(t.email||'—')}</td><td>${AR(n)}</td><td>${self?'':`<button class="btn sm danger" data-adel="teacher" data-uid="${d.id}" data-name="${esc(t.name||'')}" data-email="${esc(t.email||'')}">حذف المعلم</button>`}</td></tr>`; }).join('')||none;
+  const teacherIds=new Set(ts.docs.map(d=>d.id));
+  $('#aParents').innerHTML=us.docs.filter(d=>!teacherIds.has(d.id)).map(d=>{ const u=d.data(), kids=students.filter(s=>(s.parentUids||[]).includes(d.id)).map(s=>s.name); return `<tr><td><b>${esc(u.name||'—')}</b></td><td dir="ltr">${esc(u.email||'—')}</td><td>${kids.length?esc(kids.join('، ')):'<span class="note">لا أحد</span>'}</td><td><button class="btn sm danger" data-adel="parent" data-uid="${d.id}" data-name="${esc(u.name||'')}" data-email="${esc(u.email||'')}">حذف ولي الأمر</button></td></tr>`; }).join('')||none;
+  $('#aBlocked').innerHTML=bs.docs.map(d=>{ const b=d.data(); return `<tr><td><b>${esc(b.name||'—')}</b></td><td dir="ltr">${esc(b.email||'—')}</td><td>${b.role==='teacher'?'معلم':'ولي أمر'}</td><td><button class="btn sm" data-unblock="${d.id}" data-role="${b.role}" data-name="${esc(b.name||'')}" data-email="${esc(b.email||'')}">إعادة السماح</button></td></tr>`; }).join('')||none;
+ }catch(e){ amsg(errText(e)); } }
+$('#vAdmin').addEventListener('click',async e=>{ const del=e.target.closest('[data-adel]'), ub=e.target.closest('[data-unblock]');
+ if(del){ const role=del.dataset.adel, uid=del.dataset.uid, name=del.dataset.name, email=del.dataset.email;
+  const ok=await ask(role==='teacher'?`حذف المعلم ${name}؟`:`حذف ولي الأمر ${name}؟`, role==='teacher'?'سيُوقَف حسابه فورًا، وينتقل كل طلابه وتقدّمهم إليك. يمكنك إعادة السماح له لاحقًا من «الحسابات الموقوفة».':'سيُوقَف حسابه فورًا، ويُفصل عن كل الأطفال المرتبطين به. يمكنك إعادة السماح له لاحقًا من «الحسابات الموقوفة».'); if(!ok) return;
+  try{ await db.doc('blocked/'+uid).set({name,email,role,at:TS(),by:me.uid});
+   if(role==='teacher'){ for(const s of adminData.students.filter(s=>s.teacherUid===uid)) await db.doc('students/'+s.id).update({teacherUid:me.uid}); await db.doc('teachers/'+uid).delete(); }
+   else { for(const s of adminData.students.filter(s=>(s.parentUids||[]).includes(uid))) await db.doc('students/'+s.id).update({parentUids:firebase.firestore.FieldValue.arrayRemove(uid)}); await db.doc('users/'+uid).delete(); }
+   await loadAdmin(); amsg(`تم حذف ${name||email} وإيقاف حسابه.`,true); }catch(err){ amsg(errText(err)); } }
+ if(ub){ const uid=ub.dataset.unblock, role=ub.dataset.role, name=ub.dataset.name, email=ub.dataset.email;
+  try{ if(role==='teacher') await db.doc('teachers/'+uid).set({code:'ADMIN-RESTORED',name,email,createdAt:TS()}); else await db.doc('users/'+uid).set({name,email,role:'parent',createdAt:TS()}); await db.doc('blocked/'+uid).delete(); await loadAdmin(); amsg(`أُعيد السماح لـ ${name||email}.`,true); }catch(err){ amsg(errText(err)); } } });
+
+/* ---------- playing as a student, with cloud sync of game progress ---------- */
+let player=null, lastSaved={}, syncTimer=null, frameOpen=false;
+const ALLKEYS=Object.values(GAMEKEYS).flat();
+function snapshot(game){ const o={}; for(const k of GAMEKEYS[game]){ const v=localStorage.getItem(k); if(v!=null) o[k]=v; } return o; }
+function clearKeys(){ for(const k of ALLKEYS) localStorage.removeItem(k); }
+async function startPlayer(p){ await stopPlayer(); view('vLoading');
+ try{ if(p.guest){ for(const k of ALLKEYS){ const v=localStorage.getItem('guest_'+k); if(v!=null) localStorage.setItem(k,v); else localStorage.removeItem(k); } lastSaved={}; }
+  else { clearKeys(); const pr=await readProgress(p.sid); for(const g in pr) for(const k in pr[g]) if(GAMEKEYS[g]&&GAMEKEYS[g].includes(k)) localStorage.setItem(k,pr[g][k]); lastSaved={}; for(const g in GAMEKEYS) lastSaved[g]=JSON.stringify(snapshot(g)); }
+ }catch(e){ console.error('[huroof] startPlayer',e); if(me) home(); else view('vAuth'); setTimeout(()=>{ const t='تعذّر فتح ملف الطالب: '+errText(e); if(me&&!me.teacher) msg($('#linkMsg'),t); else alertMsg(t); },300); return; }
+ player=p; setPlayerAv(); $('#pName').textContent=p.name; setSync(p.guest?'يُحفظ على هذا الجهاز فقط':'☁️ متصل: التقدّم يُحفظ في السحابة',!p.guest); showHubProgress(); if(me&&!p.guest){ try{ localStorage.setItem(lastKey(),JSON.stringify({sid:p.sid,name:p.name})); }catch(e){} } if(me) showTab('games'); else view('vHub');
+ if(!p.guest) syncTimer=setInterval(syncNow,6000); }
+function setSync(t,on){ const s=$('#syncState'); s.textContent=t; s.classList.toggle('on',!!on); }
+async function syncNow(){ if(!player||player.guest) return; const jobs=[]; for(const g in GAMEKEYS){ const snap=snapshot(g), js=JSON.stringify(snap); if(js!==lastSaved[g]){ lastSaved[g]=js; jobs.push(db.doc(`students/${player.sid}/progress/${g}`).set({data:snap,updatedAt:TS()}).catch(e=>{ lastSaved[g]=null; setSync('⚠️ لم يُحفظ آخر تقدّم، سنحاول مرة أخرى',false); })); } }
+ if(jobs.length){ await Promise.all(jobs); if(lastSaved&&Object.values(lastSaved).every(v=>v!==null)) setSync('☁️ حُفظ التقدّم '+new Date().toLocaleTimeString('ar-EG',{hour:'2-digit',minute:'2-digit'}),true); } }
+async function stopPlayer(){ closeGame(); if(!player) return; clearInterval(syncTimer); if(player.guest){ for(const k of ALLKEYS){ const v=localStorage.getItem(k); if(v!=null) localStorage.setItem('guest_'+k,v); } } else await limit(syncNow(),5000).catch(()=>{}); clearKeys(); player=null; }
+function showHubProgress(){ const data={}; for(const g in GAMEKEYS) data[g]=snapshot(g); const s=summarize(data);
+ const set=(g,t)=>{ const el=$(`[data-pr="${g}"]`); if(el) el.textContent=t; };
+ set('huroof',`⭐ ${AR(s.huroof)} / ٢٨ حرفًا`); set('ayn',`الدرس ${AR(s.aynLesson)}/٤ · سباق ${AR(s.aynRace)} حرفًا`); set('harakat',`⭐ ${AR(s.harakat)} حرفًا · 🏅 ${AR(s.hMedals)}`); set('math2',`📏 ${AR(s.longshort)}/٤ أنشطة`); set('math3',`🐘 ${AR(s.bigsmall)}/٤ أنشطة`); for(const u in s.units) set('u-'+u,`⭐ ${AR(s.units[u][0])}/${AR(s.units[u][1])} مرحلة`); set('num',`🔢 ${AR(s.num)}/١٢ مرحلة`); for(const gm in s.cpt) set(gm,`⭐ ${AR(s.cpt[gm][0])}/${AR(s.cpt[gm][1])} أنشطة`); set('fahm',`🎭 ${AR(s.fahm)}/١٤ مرحلة`); set('math1',`🎨 ${AR(s.colors)}/١٠ ألوان · 🔷 ${AR(s.shapes)}/٩ أشكال`); set('blend',`${AR(s.blend)}/٣ مراحل · 🏅 ${AR(s.bMedals)}`); }
+$('#btnSwitch').onclick=async()=>{ const wasGuest=player&&player.guest; if(me&&!wasGuest){ closeGame(); showTab('students'); return; } await stopPlayer(); if(wasGuest&&!me) view('vAuth'); else home(); };
+$('#btnGuest').onclick=()=>startPlayer({guest:true,name:'لاعب ضيف'});
+let curCard=null;
+$$('.game').forEach(b=>b.onclick=()=>{ curCard=b; openGame(b.dataset.game,b.dataset.u); });
+// two sections (لغتي and الرياضيات), each split into levels; the last chosen section and level are remembered on this device
+const LVDEF={ar:'1',ma:'0'};
+function showLv(box,lv){ box.querySelectorAll('.lvbtn').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.lv===lv))); box.querySelectorAll('.games').forEach(g=>g.hidden=g.dataset.lv!==lv); try{ localStorage.setItem('hub_lv_'+box.id,lv); }catch(e){} }
+$$('.sectbox').forEach(box=>{ box.querySelectorAll('.lvbtn').forEach(b=>b.onclick=()=>showLv(box,b.dataset.lv)); let lv=LVDEF[box.id.slice(2)]; try{ lv=localStorage.getItem('hub_lv_'+box.id)||lv; }catch(e){} if(!box.querySelector(`.lvbtn[data-lv="${lv}"]`)) lv=LVDEF[box.id.slice(2)]; showLv(box,lv); });
+function showSect(k){ $$('.sectbtn').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.sect===k))); $('#g-ar').hidden=k!=='ar'; $('#g-ma').hidden=k!=='ma'; try{ localStorage.setItem('hub_sect',k); }catch(e){} }
+$$('.sectbtn').forEach(b=>b.onclick=()=>showSect(b.dataset.sect));
+showSect((()=>{ try{ return localStorage.getItem('hub_sect')||'ar'; }catch(e){ return 'ar'; } })());
+// a game that does not open, or breaks while opening, restarts by itself once; after that the teacher gets a clear choice
+let gameUrl='', loadT=0, loadedAt=0, retried=false;
+function loadFrame(){ const f=$('#gameFrame'); clearTimeout(loadT); loadedAt=0; f.src=gameUrl; loadT=setTimeout(gameFailed,25000); }
+function gameFailed(){ if(!frameOpen) return; clearTimeout(loadT); if(!retried){ retried=true; loadFrame(); return; } showStuck('اللعبة لم تفتح','قد يكون الإنترنت ضعيفًا الآن. تقدّم الطالب محفوظ، ولن يضيع شيء.',false); }
+function showStuck(t,x,canStay){ $('#stuckTitle').textContent=t; $('#stuckText').textContent=x; $('#stuckStay').hidden=!canStay; $('#gameStuck').hidden=false; }
+function openGame(g,u){ const f=$('#gameFrame'); gameUrl=g+'.html?v='+encodeURIComponent(VERSION)+(u?'&u='+u:''); retried=false; try{ sessionStorage.removeItem('__guardCrash'); }catch(e){} loadFrame(); $('#gameWrap').hidden=false; frameOpen=true; document.body.style.overflow='hidden'; setTimeout(()=>{ try{ f.focus(); }catch(e){} },300); }
+function closeGame(){ if(!frameOpen) return; frameOpen=false; $('#evBox').hidden=true; clearTimeout(loadT); $('#gameStuck').hidden=true; const f=$('#gameFrame'); f.src='about:blank'; $('#gameWrap').hidden=true; document.body.style.overflow=''; syncNow(); if(player) showHubProgress(); }
+$('#gameFrame').addEventListener('load',()=>{ if(frameOpen&&$('#gameFrame').src.indexOf(gameUrl)>=0){ clearTimeout(loadT); loadedAt=Date.now(); } });
+addEventListener('message',e=>{ if(e.source!==$('#gameFrame').contentWindow) return; if(e.data==='ayn-close') closeGame();
+ else if(e.data&&e.data.t==='game-stuck') showStuck('الجهاز مشغول الآن','أغلق النوافذ الأخرى ثم أعد تشغيل اللعبة، أو فعّل «الوضع الخفيف» من صفحة الألعاب. تقدّم الطالب محفوظ.',false);
+ else if(e.data&&e.data.t==='game-error'){ console.warn('[game]',e.data.m); if(frameOpen&&(!loadedAt||Date.now()-loadedAt<10000)) gameFailed(); } });
+$('#stuckRetry').onclick=()=>{ $('#gameStuck').hidden=true; retried=false; loadFrame(); };
+$('#stuckBack').onclick=()=>{ closeGame(); };
+$('#stuckStay').onclick=()=>{ $('#gameStuck').hidden=true; };
+(function(){ const b=$('#gameHold'); let t=0; const end=()=>{ clearTimeout(t); b.classList.remove('on'); };
+ b.addEventListener('pointerdown',e=>{ e.preventDefault(); b.classList.add('on'); t=setTimeout(()=>{ end(); showStuck('هل علقت اللعبة؟','تقدّم الطالب محفوظ، ولن يضيع شيء.',true); },1000); });
+ ['pointerup','pointercancel','pointerleave'].forEach(n=>b.addEventListener(n,end)); b.addEventListener('contextmenu',e=>e.preventDefault()); })();
+/* ---------- evidence (شاهد): a photo of the game with the student's name and the objective written on top ---------- */
+// the objective of each game, worded like the school skill lists; the teacher can change it, and her wording is kept on this device
+const GOALS={huroof:'أن يتعرف الطالب على الحرف وينطقه ويميّزه بين الحروف',ayn:'أن يحدد الطالب موضع الحرف في الكلمة (أولها، وسطها، آخرها)',harakat:'أن يقرأ الطالب الحرف بالحركات الثلاث (الفتحة، الضمة، الكسرة)',blend:'أن يقرأ الطالب كلمات بالفتحة بدمج مقاطعها',
+ 'noor:fatha':'أن يقرأ الطالب الحروف والكلمات والجمل بالفتحة','noor:kasra':'أن يقرأ الطالب الحروف والكلمات والجمل بالكسرة','noor:damma':'أن يقرأ الطالب الحروف والكلمات والجمل بالضمة ويميّز الحركات الثلاث','noor:madd':'أن يقرأ الطالب المدود بالألف والياء والواو','noor:sukun':'أن يقرأ الطالب كلمات فيها السكون والشدة','noor:tanween':'أن يقرأ الطالب كلمات فيها التنوين',fahm:'أن يفهم الطالب الجملة المقروءة ويجيب عنها',
+ math1:'أن يميّز الطالب الألوان والأشكال الهندسية',math2:'أن يميّز الطالب بين الطويل والقصير',math3:'أن يميّز الطالب بين الكبير والصغير',math4:'أن يميّز الطالب بين الثقيل والخفيف',math5:'أن يميّز الطالب بين القريب والبعيد',math6:'أن يميّز الطالب الاتجاهات (فوق، تحت، أمام، خلف، يمين، يسار)',math7:'أن يصنّف الطالب الأشياء حسب اللون والشكل والحجم والنوع',math8:'أن يميّز الطالب النهار والليل وأيام الأسبوع والشهور الهجرية',
+ num:'أن يتعرف الطالب على الأعداد من ١ إلى ١٠ ويقرأها',math9:'أن ينسخ الطالب الأعداد ويكتبها بمفرده',math10:'أن يقرأ الطالب ويكتب الأعداد من ١١ إلى ٢٠',math11:'أن يرتب الطالب الأعداد تصاعديًا وتنازليًا',math12:'أن يقارن الطالب بين الأعداد',math13:'أن يتعرف الطالب على الأعداد من ٠ إلى ١٠ ويميّز الزوجي والفردي',math14:'أن يعرف الطالب مكونات الأعداد',math15:'أن يعرف الطالب مفهوم الجمع ويجمع عددين ناتجهما أقل من ١٠',math16:'أن يعرف الطالب مفهوم الطرح ويطرح عددين ناتجهما أقل من ١٠',math17:'أن يقرأ الطالب ويكتب الأعداد من ٢١ إلى ٥٠ ويعرف الآحاد والعشرات',math18:'أن يجمع الطالب عددين ناتجهما أكبر من ١٠',math19:'أن يجمع الطالب ويطرح عددين من رقمين'};
+const gKey=()=>curCard?(curCard.dataset.game+(curCard.dataset.u?':'+curCard.dataset.u:'')):'';
+const goalOf=k=>{ try{ return localStorage.getItem('ev_goal_'+k)||GOALS[k]||''; }catch(e){ return GOALS[k]||''; } };
+const H2C='https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js';
+function loadIn(w,src){ return new Promise((ok,no)=>{ if(w.html2canvas) return ok(); const s=w.document.createElement('script'); s.src=src; s.onload=()=>ok(); s.onerror=()=>no(new Error('h2c')); w.document.head.appendChild(s); }); }
+let evShot=null, evInfo=null, evCanvas=null, evPh=null;
+async function takeShot(){ const f=$('#gameFrame'), w=f.contentWindow, d=f.contentDocument;
+ if(!w||w.innerWidth<100||w.innerHeight<100) throw new Error('no size'); // a hidden or collapsed window has nothing to photograph (drawing it can freeze the page)
+ // a 3D game draws on a canvas that can only be read right after drawing: ask the game for a fresh frame first
+ const gl=w.THREE&&w.THREE.__snap?w.THREE.__snap():null;
+ await limit(loadIn(w,H2C),15000);
+ const sc=Math.min(2,Math.max(1,(w.devicePixelRatio||1)));
+ return await w.html2canvas(d.body,{scale:sc,useCORS:true,logging:false,backgroundColor:'#0a1030',width:w.innerWidth,height:w.innerHeight,windowWidth:w.innerWidth,windowHeight:w.innerHeight,x:w.scrollX,y:w.scrollY,
+  ignoreElements:e=>e.id==='touch'||e.classList&&e.classList.contains('evskip'),
+  onclone:cd=>{ if(!gl) return; const c=cd.querySelector('canvas#gl')||cd.querySelector('canvas'); if(c){ const im=cd.createElement('img'); im.src=gl; im.style.cssText=c.style.cssText+';position:fixed;inset:0;width:100vw;height:100vh;object-fit:cover'; c.replaceWith(im); } } }); }
+function actName(){ try{ const d=$('#gameFrame').contentDocument; for(const s of ['#goal span','#cQ','#iTitle','#hint']){ const e=d.querySelector(s); if(e&&e.offsetParent!==null&&e.textContent.trim()) return e.textContent.trim().slice(0,60); } }catch(e){} return ''; }
+let LOGO=null; if(!PUB){ const i=new Image(); i.onload=()=>LOGO=i; i.src='logo.png'; }
+// the header band: student, objective, game and date, the school logo on the left
+function compose(){ const shot=evShot, I=evInfo, W=shot.width, s=W/1100, pad=28*s, x0=W-pad; const goal=$('#evGoal').value.trim();
+ const tmp=document.createElement('canvas').getContext('2d'); const fGoal=`700 ${30*s}px "Baloo Bhaijaan 2", Tahoma, sans-serif`; tmp.font=fGoal; const lines=[]; let cur='';
+ ('الهدف: '+goal).split(/\s+/).forEach(wd=>{ const t=cur?cur+' '+wd:wd; if(tmp.measureText(t).width>W-pad*2-150*s&&cur){ lines.push(cur); cur=wd; } else cur=t; }); if(cur) lines.push(cur); lines.splice(3);
+ const H0=Math.round((86+lines.length*40+46)*s); const c=document.createElement('canvas'); c.width=W; c.height=shot.height+H0; const x=c.getContext('2d');
+ const g=x.createLinearGradient(0,0,0,H0); g.addColorStop(0,'#0a1030'); g.addColorStop(1,'#24307a'); x.fillStyle=g; x.fillRect(0,0,W,H0); x.fillStyle='#ffc83a'; x.fillRect(0,H0-5*s,W,5*s);
+ x.direction='rtl'; x.textAlign='right'; x.textBaseline='alphabetic';
+ x.fillStyle='#ffc83a'; x.font=`800 ${46*s}px "Lalezar","Baloo Bhaijaan 2", Tahoma, sans-serif`; let nx=x0; if(evPh){ const ps=74*s, px=W-pad-ps, py=12*s; x.save(); x.beginPath(); x.arc(px+ps/2,py+ps/2,ps/2,0,Math.PI*2); x.closePath(); x.clip(); x.drawImage(evPh,px,py,ps,ps); x.restore(); x.strokeStyle='#ffc83a'; x.lineWidth=3*s; x.beginPath(); x.arc(px+ps/2,py+ps/2,ps/2,0,Math.PI*2); x.stroke(); nx=px-14*s; } x.fillText('الطالب: '+I.name,nx,64*s);
+ x.fillStyle='#ffffff'; x.font=fGoal; lines.forEach((l,k)=>x.fillText(l,x0,(64+46+k*40)*s));
+ x.fillStyle='#b9c0ea'; x.font=`600 ${22*s}px "Baloo Bhaijaan 2", Tahoma, sans-serif`; x.fillText([I.game+(I.act?' — '+I.act:''),I.date,I.by].filter(Boolean).join('   ·   '),x0,H0-20*s);
+ if(LOGO){ const lh=Math.min(H0-30*s,110*s), lw=lh*LOGO.width/LOGO.height; x.drawImage(LOGO,pad,(H0-lh)/2-2*s,lw,lh); }
+ x.drawImage(shot,0,H0); evCanvas=c; $('#evImg').src=c.toDataURL('image/jpeg',.9); }
+const evName=()=>{ const d=new Date(), p=n=>String(n).padStart(2,'0'); return `شاهد_${(evInfo.name||'طالب').replace(/\s+/g,'_')}_${(evInfo.game||'').replace(/\s+/g,'_')}_${d.getFullYear()}-${p(d.getMonth()+1)}-${p(d.getDate())}_${p(d.getHours())}${p(d.getMinutes())}.jpg`; };
+const evBlob=()=>new Promise(r=>evCanvas.toBlob(r,'image/jpeg',.92));
+$('#gameSnap').onclick=async()=>{ const b=$('#gameSnap'); if(b.classList.contains('busy')) return; b.classList.add('busy');
+ try{ const k=gKey(), now=new Date();
+  evInfo={name:(player&&player.name)||'—',game:curCard?curCard.querySelector('h3').textContent.trim():'',act:actName(),date:now.toLocaleDateString('ar-SA-u-ca-islamic-umalqura',{year:'numeric',month:'long',day:'numeric'})+' ('+now.toLocaleDateString('ar-EG',{year:'numeric',month:'numeric',day:'numeric'})+')',by:me&&me.teacher?'المعلم: '+me.name:''};
+  evShot=await takeShot(); evPh=null; const sp=player&&STU[player.sid]; if(sp&&sp.photo){ evPh=await new Promise(r=>{ const im=new Image(); im.onload=()=>r(im); im.onerror=()=>r(null); im.src=sp.photo; }); } $('#evKeep').hidden=!(me&&player&&!player.guest); msg($('#evMsg')); const fl=document.createElement('div'); fl.className='evflash'; document.body.appendChild(fl); setTimeout(()=>fl.remove(),500);
+  $('#evGoal').value=goalOf(k); compose(); $('#evShare').hidden=!(navigator.canShare&&navigator.share); $('#evBox').hidden=false; }
+ catch(e){ console.warn('[evidence]',e); alert('تعذّر التقاط الصورة الآن. تأكد من الإنترنت ثم حاول مرة أخرى.'); }
+ b.classList.remove('busy'); };
+let evT=0; $('#evGoal').addEventListener('input',()=>{ clearTimeout(evT); evT=setTimeout(()=>{ compose(); try{ localStorage.setItem('ev_goal_'+gKey(),$('#evGoal').value.trim()); }catch(e){} },350); });
+$('#evSave').onclick=async()=>{ compose(); const bl=await evBlob(), u=URL.createObjectURL(bl), a=document.createElement('a'); a.href=u; a.download=evName(); document.body.appendChild(a); a.click(); a.remove(); setTimeout(()=>URL.revokeObjectURL(u),4000); };
+$('#evShare').onclick=async()=>{ compose(); try{ const f=new File([await evBlob()],evName(),{type:'image/jpeg'}); if(navigator.canShare({files:[f]})) await navigator.share({files:[f],title:'شاهد: '+evInfo.name}); }catch(e){} };
+$('#evClose').onclick=()=>{ $('#evBox').hidden=true; };
+// 📁 the evidence log: each photo goes into the student's record in the cloud (a small picture for the list, the full one apart)
+function jpegUnder(canvas,maxW,maxBytes){ let w=Math.min(maxW,canvas.width), q=.78, out='';
+ for(let k=0;k<8;k++){ const c=document.createElement('canvas'); c.width=w; c.height=Math.round(canvas.height*w/canvas.width); c.getContext('2d').drawImage(canvas,0,0,c.width,c.height); out=c.toDataURL('image/jpeg',q); if(out.length<maxBytes) return out; if(q>.55) q-=.1; else w=Math.round(w*.8); }
+ return out; }
+$('#evKeep').onclick=async()=>{ const b=$('#evKeep'); if(!player||player.guest||!me) return; b.disabled=true; msg($('#evMsg'),'جارٍ الحفظ في سجل الشواهد…',true);
+ try{ compose(); const id=Date.now().toString(36)+genCode(4), img=jpegUnder(evCanvas,1100,850000), thumb=jpegUnder(evCanvas,320,60000);
+  await limit(db.doc(`students/${player.sid}/evidenceImg/${id}`).set({img}),25000);
+  await limit(db.doc(`students/${player.sid}/evidence/${id}`).set({at:Date.now(),game:evInfo.game||'',act:evInfo.act||'',goal:$('#evGoal').value.trim(),date:evInfo.date||'',by:me.name||'',thumb}),20000);
+  msg($('#evMsg'),'✅ حُفظ الشاهد في سجل '+player.name+'. تجده في تبويب «سجل الشواهد».',true); }
+ catch(e){ msg($('#evMsg'),'تعذّر الحفظ في السجل: '+errText(e)+'. يمكنك حفظه في الجهاز.'); }
+ b.disabled=false; };
+async function loadEvidenceTab(){ const sel=$('#evStudent'), grid=$('#evGrid'); grid.innerHTML='<div class="spin"></div>';
+ try{ const rows=Object.keys(STU).length?Object.values(STU).sort((a,b)=>a.name.localeCompare(b.name,'ar')):await fetchMyStudents();
+  if(!rows.length){ sel.innerHTML=''; grid.innerHTML='<p class="note">لا يوجد طلاب بعد.</p>'; return; }
+  const cur=sel.value||(player&&!player.guest&&STU[player.sid]?player.sid:rows[0].id); sel.innerHTML=rows.map(r=>`<option value="${r.id}"${r.id===cur?' selected':''}>${esc(r.name)}</option>`).join(''); loadEvidence(sel.value);
+ }catch(e){ grid.innerHTML=`<div class="msg err">${esc(errText(e))}</div>`; } }
+let EVL=[];
+async function loadEvidence(sid){ const grid=$('#evGrid'); grid.innerHTML='<div class="spin"></div>';
+ try{ const qs=await limit(db.collection(`students/${sid}/evidence`).get(),20000); EVL=qs.docs.map(d=>Object.assign({id:d.id},d.data())).sort((a,b)=>(b.at||0)-(a.at||0));
+  grid.innerHTML=EVL.length?EVL.map((v,i)=>`<button class="evc" data-ev="${i}"><img src="${v.thumb}" alt=""><b>${esc(v.game||'')}</b><small>${esc(v.goal||'')}</small><small>📅 ${esc(v.date||'')}</small></button>`).join(''):'<p class="note">لا توجد شواهد محفوظة لهذا الطالب بعد. التقطها أثناء اللعب بزر 📷 ثم اضغط «📁 حفظ في سجل الشواهد».</p>';
+ }catch(e){ grid.innerHTML=`<div class="msg err">${esc(errText(e))}</div>`; } }
+$('#evStudent').onchange=e=>loadEvidence(e.target.value);
+let evOpen=null;
+$('#evGrid').addEventListener('click',async e=>{ const c=e.target.closest('[data-ev]'); if(!c) return; const v=EVL[+c.dataset.ev], sid=$('#evStudent').value; evOpen={v,sid};
+ $('#evvTitle').textContent=(STU[sid]?STU[sid].name+' — ':'')+(v.game||''); $('#evvMeta').textContent=[v.goal,v.date,v.by].filter(Boolean).join(' · '); $('#evvImg').src=v.thumb; $('#evvDel').hidden=!me.teacher; $('#evView').hidden=false;
+ try{ const d=await limit(db.doc(`students/${sid}/evidenceImg/${v.id}`).get(),20000); if(d.exists&&evOpen&&evOpen.v===v) $('#evvImg').src=d.data().img; }catch(_){} });
+$('#evvClose').onclick=()=>{ $('#evView').hidden=true; evOpen=null; };
+$('#evvSave').onclick=()=>{ if(!evOpen) return; const a=document.createElement('a'); a.href=$('#evvImg').src; a.download=`شاهد_${(STU[evOpen.sid]||{name:'طالب'}).name.replace(/\s+/g,'_')}_${(evOpen.v.game||'').replace(/\s+/g,'_')}_${new Date(evOpen.v.at||Date.now()).toISOString().slice(0,10)}.jpg`; document.body.appendChild(a); a.click(); a.remove(); };
+$('#evvDel').onclick=async()=>{ if(!evOpen) return; const {v,sid}=evOpen; $('#evView').hidden=true; if(!await ask('حذف هذا الشاهد؟','سيُحذف من سجل الطالب نهائيًا. لا يمكن التراجع.')) { $('#evView').hidden=false; return; }
+ try{ await db.doc(`students/${sid}/evidenceImg/${v.id}`).delete(); await db.doc(`students/${sid}/evidence/${v.id}`).delete(); evOpen=null; loadEvidence(sid); }catch(err){ alert('تعذّر الحذف: '+errText(err)); } };
+// «الوضع الخفيف» for an old device: remembered on this device only, read by every 3D game when it opens
+(function(){ const b=$('#btnLite'); const on=()=>{ try{ return localStorage.getItem('huroof_lite')==='1'; }catch(e){ return false; } }; const show=()=>{ b.textContent=on()?'⚡ الوضع الخفيف: يعمل':'⚡ الوضع الخفيف: متوقف'; b.setAttribute('aria-pressed',String(on())); }; show();
+ b.onclick=()=>{ try{ if(on()) localStorage.removeItem('huroof_lite'); else localStorage.setItem('huroof_lite','1'); }catch(e){} show(); }; })();
+addEventListener('pagehide',()=>{ syncNow(); });
+document.addEventListener('visibilitychange',()=>{ if(document.hidden) syncNow(); else checkUpdate(); });
+
+/* ---------- "new version" banner ---------- */
+async function checkUpdate(){ try{ const r=await fetch('version.json?t='+Date.now(),{cache:'no-store'}); const j=await r.json(); if(String(j.v)!==String(VERSION)) $('#updateBar').hidden=false; }catch(e){} }
+$('#btnUpdate').onclick=async()=>{ await stopPlayer(); location.reload(); };
+setInterval(checkUpdate,5*60*1000); setTimeout(checkUpdate,4000);
+})();
+</script>
+</body>
+</html>
