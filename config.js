@@ -11,4 +11,4 @@ window.HUROOF_FIREBASE = {
 // المنصة العامة: ألعاب محددة، وتسجيل المعلمين مفتوح بلا رمز، ولا اسم مدرسة ولا شعار.
 window.HUROOF_PUBLIC = true;
 // غيّر هذا الرقم (وفي version.json) مع كل تحديث.
-window.HUROOF_VERSION = "3";
+window.HUROOF_VERSION = "5";
