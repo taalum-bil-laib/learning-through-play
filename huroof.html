@@ -53,7 +53,7 @@
    read word by word from the recorded words; only when a word is missing is the device's own Arabic voice used (a man first).
    Pack format: 4 bytes (index length, little-endian) + index JSON {key:[offset,length]} + the mp3 clips one after another. */
 (function(){
-  var W = window, PV = 'a279fcb3da';
+  var W = window, PV = '8b7d4d3410';
   /*NORM*/
   var ONES = ['صفر','واحد','اثنان','ثلاثة','أربعة','خمسة','ستة','سبعة','ثمانية','تسعة','عشرة'];
   var TEENS = ['عشرة','أحد عشر','اثنا عشر','ثلاثة عشر','أربعة عشر','خمسة عشر','ستة عشر','سبعة عشر','ثمانية عشر','تسعة عشر'];
@@ -336,7 +336,10 @@ kbd{display:inline-block;font-family:var(--body);font-weight:700;padding:1px 8px
       <button class="btn" data-act="settings"><i class="ps" data-b="tri"></i>الإعدادات وصعوبة اللعب</button>
       <button class="btn" data-act="help"><i class="ps" data-b="o"></i>طريقة التحكم</button>
       <button class="btn" data-act="platform" id="platformBtn" hidden><i class="ps" style="font-size:20px">🏠</i>المنصة: الألعاب واختيار الطالب</button>
-      </div>
+      <button class="btn" data-act="ayn" data-src="ayn.html"><i class="ps" style="font-size:20px">🧩</i>أين يسكن الحرف؟ (أول، وسط، آخر)</button>
+      <button class="btn" data-act="ayn" data-src="harakat.html"><i class="ps" style="font-size:20px">🦸</i>أبطال الحركات (فتحة، ضمة، كسرة)</button>
+      <button class="btn" data-act="ayn" data-src="blend.html"><i class="ps" style="font-size:20px">📖</i>فتحة يقرأ (ضم المقاطع)</button>
+    </div>
     <div class="pad" id="padStatus">🎮 وصّل يد بلايستيشن ٤ أو ٥ (USB أو بلوتوث) واضغط أي زر</div>
   </div>
 </section>
